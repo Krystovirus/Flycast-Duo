@@ -1,0 +1,12 @@
+out/
+upstream/
+probe-build/
+native/evmu/
+*.p12
+*.dpapi
+*.jks
+*.apk
+*.key
+*.keystore
+*.pem
+__pycache__/
