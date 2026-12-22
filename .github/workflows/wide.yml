@@ -1,0 +1,106 @@
+name: Flycast Duo Wide Lab
+on:
+  push:
+    branches: ['lab/duo-wide']
+    paths: ['wide.py', '.github/workflows/wide.yml']
+concurrency:
+  group: flycast-duo-wide-lab
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  arm64:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 1800M
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile libEVMU and exercise actual LC8670 code
+        run: |
+          bash fetch.sh evmu
+          CC=clang CXX=clang++ cmake -S native -B probe-build -GNinja -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.10
+          cmake --build probe-build --target probe
+          timeout 20 probe-build/probe
+      - name: Check card persistence
+        if: hashFiles('java/Card.java') != ''
+        run: |
+          javac -encoding UTF-8 -d probe-build java/Card.java java/GuideBook.java tests/CardCheck.java tests/GuideCheck.java
+          java -cp probe-build com.flycast.emulator.CardCheck
+          java -cp probe-build com.flycast.emulator.GuideCheck
+      - name: Apply integration and check upstream anchors
+        if: hashFiles('integrate.py') != ''
+        env:
+          MASTER: 'false'
+        run: |
+          bash fetch.sh fly
+          python3 integrate.py
+          python3 tests/languages.py
+          python3 wide.py upstream
+      - name: Install Android tools
+        if: hashFiles('java/Duo.java') != ''
+        run: |
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdk" 'platforms;android-36.1' 'build-tools;36.0.0' 'ndk;29.0.14206865' 'cmake;3.22.1'
+          if ! command -v ccache > /dev/null; then
+            sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq && sudo apt-get install -y --no-install-recommends ccache || echo 'Compiler cache unavailable'
+          fi
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: hashFiles('java/Duo.java') != ''
+        with:
+          path: .ccache
+          key: wide-flycast-ndk29-${{ github.sha }}
+          restore-keys: flycast-ndk29-
+      - name: Compile Flycast and VMU for arm64-v8a
+        if: hashFiles('java/Duo.java') != ''
+        run: |
+          bash build.sh
+          python3 verify.py out/Flycast-Duo-unsigned.apk
+      - name: Sign isolated lab APK with a disposable key and verify package
+        shell: bash
+        run: |
+          set -euo pipefail
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          src=out/Flycast-Duo-unsigned.apk
+          dst=out/Flycast-Duo-Wide-arm64.apk
+          "$tools/aapt2" dump badging "$src" > "$RUNNER_TEMP/package.txt"
+          grep -F "package: name='io.github.krystovirus.flycastduo.wide'" "$RUNNER_TEMP/package.txt"
+          export LABPASS="$(openssl rand -hex 24)"
+          ks="$RUNNER_TEMP/duo-wide.p12"
+          keytool -genkeypair -keystore "$ks" -alias lab -storepass:env LABPASS -keypass:env LABPASS -keyalg RSA -keysize 3072 -validity 3650 -dname "CN=Flycast-Duo Wide Lab" -noprompt
+          "$tools/apksigner" sign --ks "$ks" --ks-pass env:LABPASS --key-pass env:LABPASS --out "$dst" "$src"
+          "$tools/apksigner" verify --verbose --print-certs "$dst"
+          python3 verify.py "$dst"
+          mkdir lab
+          cp "$dst" lab/
+          (cd lab && sha256sum *.apk > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('out/*.apk') != ''
+        with:
+          name: Flycast-Duo-Wide-arm64
+          path: lab/
+          if-no-files-found: error
+          retention-days: 10
+      - name: Archive corresponding source with pinned recursive dependencies
+        if: hashFiles('out/*.apk') != ''
+        run: |
+          tar --exclude-vcs --exclude='*.keystore' --exclude='*.jks' --exclude='*.p12' --exclude='*.dpapi' \
+              --exclude='*/.gradle' --exclude='*/.kotlin' --exclude='*/.cxx' --exclude='*/local.properties' \
+              --exclude='upstream/shell/android-studio/build' --exclude='upstream/shell/android-studio/flycast/build' \
+              -czf Flycast-Duo-source.tar.gz upstream native java tests README.md LICENSE* *.txt *.py *.sh .github/workflows
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: hashFiles('out/*.apk') != ''
+        with:
+          name: Flycast-Duo-Wide-source
+          path: Flycast-Duo-source.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 10
