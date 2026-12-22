@@ -4,6 +4,12 @@ set -euo pipefail
 bt="$ANDROID_HOME/build-tools/36.0.0"
 jar="$ANDROID_HOME/platforms/android-35/android.jar"
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$PATH"
+# This disposable smoke-test runner needs no preinstalled NDKs.
+for d in "$ANDROID_HOME"/ndk/*; do
+  [[ -d "$d" ]] || continue
+  sdkmanager --uninstall "ndk;${d##*/}" >/dev/null || true
+done
+df -h "$HOME"
 sys='system-images;android-33;google_apis;x86_64'
 sdkmanager 'platforms;android-35' 'build-tools;36.0.0' 'emulator' "$sys" >install.log || { tail -c 900 install.log; exit 1; }
 mkdir test-classes dex
@@ -28,11 +34,13 @@ test -s "$ANDROID_AVD_HOME/test.avd/config.ini"
 if [[ ! -s "$ANDROID_AVD_HOME/test.ini" ]]; then
   printf 'avd.ini.encoding=UTF-8\npath=%s/test.avd\ntarget=android-33\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/test.ini"
 fi
+sed -i '/^disk.dataPartition.size/d' "$ANDROID_AVD_HOME/test.avd/config.ini"
+echo 'disk.dataPartition.size=2048M' >>"$ANDROID_AVD_HOME/test.avd/config.ini"
 emulator -list-avds | grep -Fx test
 adb start-server
-emulator -avd test -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader -camera-front none -camera-back none -no-metrics >boot.log 2>&1 &
+emulator -avd test -partition-size 2048 -memory 2048 -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader -camera-front none -camera-back none -no-metrics >boot.log 2>&1 &
 pid=$!
-trap 'tail -n 10 boot.log; adb emu kill || true' EXIT
+trap 'tail -n 28 boot.log; adb emu kill || true' EXIT
 for n in {1..100}; do
   kill -0 "$pid"
   if [[ $(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r") == 1 ]]; then break; fi
