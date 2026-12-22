@@ -70,13 +70,13 @@ public final class Probe extends Instrumentation {
         duo=field(a,"duo");
         expect("resumed",()->Boolean.TRUE.equals(field(duo,"resumed")));
         ui(()->{
-            images=ImageReader.newInstance(960,640,android.graphics.PixelFormat.RGBA_8888,3);
+            images=ImageReader.newInstance(1280,960,android.graphics.PixelFormat.RGBA_8888,3);
             images.setOnImageAvailableListener(r->{
                 Image frame=r.acquireLatestImage();
                 if(frame!=null)frame.close();
             },new Handler(Looper.getMainLooper()));
             DisplayManager manager=a.getSystemService(DisplayManager.class);
-            display=manager.createVirtualDisplay("Flycast QA",960,640,200,images.getSurface(),
+            display=manager.createVirtualDisplay("Flycast QA",1280,960,200,images.getSurface(),
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_PRESENTATION | DisplayManager.VIRTUAL_DISPLAY_FLAG_OWN_CONTENT_ONLY);
             return true;
         });
@@ -101,6 +101,31 @@ public final class Probe extends Instrumentation {
             boolean ok=b.getPixel(x,y)==0xff253631 && b.getPixel(x+47*s,y+31*s)!=0xff253631;
             b.recycle();return ok;
         });
+        java.util.Locale original=java.util.Locale.getDefault();
+        SharedPreferences prefs=a.getSharedPreferences("flycast-duo",0);
+        ui(()->{java.util.Locale.setDefault(java.util.Locale.forLanguageTag("ru-UA"));return true;});
+        click("Panel");
+        click("System");
+        click("Карты");
+        String ruTitle="Запусти игру, чтобы увидеть подсказку";
+        expect("ru-UA default guide",()->find((View)field(duo,"root"),ruTitle)!=null);
+        click("English");
+        expect("English guide with Russian panel",()->{
+            View root=(View)field(duo,"root");
+            return find(root,"Launch a game for VMU tips")!=null && find(root,"Панель")!=null
+                && "en".equals(prefs.getString("guideLanguage",""));
+        });
+        click("Русский");
+        click("Панель");
+        click("English");
+        click("Cards");
+        expect("Russian guide with English panel",()->find((View)field(duo,"root"),ruTitle)!=null
+            && "en".equals(prefs.getString("panelLanguage",""))
+            && "ru".equals(prefs.getString("guideLanguage","")));
+        ui(()->{java.util.Locale.setDefault(original);return true;});
+        click("System");
+        click("Panel");
+        click("System");
         click("Online");
         expect("GGPO idle and safe staging",()->{
             Class<?> type=duo.getClass();

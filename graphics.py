@@ -47,8 +47,7 @@ static json loadDriverMeta()
 #if defined(__ANDROID__) && HOST_CPU == CPU_ARM64 && USE_VULKAN
 void duoDriverSettings()
 {
-    const auto& lang=config::UILanguage.get();
-    const bool ru=lang.find("ru")==0 || lang.find("uk")==0 || std::string(T("Yes"))=="Да";
+    const bool ru=std::string(T("Yes"))=="Да";
     header(ru ? "Драйвер GPU · Turnip" : "GPU driver · Turnip");
     if (!isVulkan(config::RendererType)) {
         ImGui::TextWrapped("%s",ru ? "Выбери Vulkan для установки ZIP на Adreno." : "Choose Vulkan to install a ZIP for Adreno.");
@@ -89,7 +88,7 @@ void duoDriverSettings()
 ''' +modal
     change(about,[
         ('static bool driverDirty;','static bool driverDirty;\nvoid duoDriverSettings();\nconst std::string& duoLoadedPackage();'),
-        ('} catch (const FlycastException& e) {\n\t\t\tgui_error(e.what());\n\t\t\tconfig::CustomGpuDriver = false;', '} catch (const std::exception& e) {\n\t\t\tgui_error(e.what());'),
+        ('} catch (const FlycastException& e) {\n\t\t\tgui_error(e.what());\n\t\t\tconfig::CustomGpuDriver = false;', '} catch (const std::exception& e) {\n\t\t\tgui_error(i18n::Ts(e.what()));'),
         (old,controls)
     ])
     change(video,[('    header(T("Transparent Sorting"));',prefix+'''    extern void duoDriverSettings();

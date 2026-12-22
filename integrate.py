@@ -85,6 +85,22 @@ if(ANDROID)
     add_subdirectory(../native duo-core)
 endif()
 """)
+# Load the Russian catalog through Flycast's own UI preference, independent
+# of the emulated console language and of both Presentation preferences.
+change(root/"resources/resources.cmake", [
+    ("resources/i18n/fr.po", "resources/i18n/fr.po\n\tresources/i18n/ru.po")
+])
+shutil.copyfile("native/ru.po", root/"resources/i18n/ru.po")
+ru_res=app/"src/main/res/values-ru"
+ru_res.mkdir(exist_ok=True)
+shutil.copyfile("native/strings-ru.xml", ru_res/"strings.xml")
+change(root/"core/ui/settings_general.cpp", [
+    ('{ "English", "en" },', '{ "English", "en" },\n\t\t{ "Русский", "ru" },')
+])
+change(root/"core/oslib/i18n.cpp", [
+    ('parseLocale(locale, language, country, variant);',
+     'parseLocale(locale, language, country, variant);\n\tif (language == "ru") { country.clear(); variant.clear(); }')
+])
 import graphics
 graphics.apply(root,change)
 print("Flycast Duo",version,"ARM64 integration anchors OK")

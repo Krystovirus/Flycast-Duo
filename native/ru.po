@@ -1,0 +1,2187 @@
+# Flycast Duo Russian interface. SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: Flycast Duo 2.7\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "User %s authenticated"
+msgstr "Выполнен вход под именем %s"
+
+msgid "RetroAchievements authentication failed"
+msgstr "Не удалось войти в RetroAchievements"
+
+msgid "No user token returned"
+msgstr "Сервис не вернул токен пользователя"
+
+msgid "RetroAchievements disconnected"
+msgstr "Соединение с RetroAchievements потеряно"
+
+msgid "RetroAchievements reconnected"
+msgstr "Связь с RetroAchievements восстановлена"
+
+msgid "Achievement %s unlocked!"
+msgstr "Получено достижение «%s»!"
+
+msgid "Leaderboard %s started"
+msgstr "Начато испытание «%s»"
+
+msgid "Leaderboard %s failed"
+msgstr "Испытание «%s» провалено"
+
+msgid "Leaderboard %s submitted"
+msgstr "Результат «%s» отправлен"
+
+msgid "Mastered %s"
+msgstr "Все достижения в %s получены"
+
+msgid "Completed %s"
+msgstr "Игра %s пройдена"
+
+msgid "%d achievements, %d points"
+msgstr "Достижений %d, очков %d"
+
+msgid "You have %d of %d achievements unlocked."
+msgstr "Получено достижений %d из %d."
+
+msgid "This game has no achievements."
+msgstr "В этой игре нет достижений."
+
+msgid "Hardcore Mode"
+msgstr "Хардкорный режим"
+
+msgid "Hardcore mode disabled"
+msgstr "Хардкорный режим выключен"
+
+msgid "Unrecognized media inserted"
+msgstr "Вставлен неизвестный носитель"
+
+msgid "Media change failed"
+msgstr "Не удалось сменить носитель"
+
+msgid "WARNING: DreamConn disconnected from port %c"
+msgstr "Контроллер DreamConn отключён от порта %c"
+
+msgid "DPad2 Up"
+msgstr "Крестовина 2 вверх"
+
+msgid "DPad2 Down"
+msgstr "Крестовина 2 вниз"
+
+msgid "DPad2 Left"
+msgstr "Крестовина 2 влево"
+
+msgid "DPad2 Right"
+msgstr "Крестовина 2 вправо"
+
+msgid "VMU1 A"
+msgstr "VMU 1 A"
+
+msgid "VMU1 B"
+msgstr "VMU 1 B"
+
+msgid "VMU1 Up"
+msgstr "VMU 1 вверх"
+
+msgid "VMU1 Down"
+msgstr "VMU 1 вниз"
+
+msgid "VMU1 Left"
+msgstr "VMU 1 влево"
+
+msgid "VMU1 Right"
+msgstr "VMU 1 вправо"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Disconnected"
+msgstr "Отключено"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Guide"
+msgstr "Гид"
+
+msgid "Start"
+msgstr "Старт"
+
+msgid "DPad Up"
+msgstr "Крестовина вверх"
+
+msgid "DPad Down"
+msgstr "Крестовина вниз"
+
+msgid "DPad Left"
+msgstr "Крестовина влево"
+
+msgid "DPad Right"
+msgstr "Крестовина вправо"
+
+msgid "Misc"
+msgstr "Прочее"
+
+msgid "Paddle 1"
+msgstr "Лепесток 1"
+
+msgid "Paddle 2"
+msgstr "Лепесток 2"
+
+msgid "Paddle 3"
+msgstr "Лепесток 3"
+
+msgid "Paddle 4"
+msgstr "Лепесток 4"
+
+msgid "Touchpad"
+msgstr "Сенсорная панель"
+
+msgid "Left Stick X"
+msgstr "Левый стик по X"
+
+msgid "Left Stick Y"
+msgstr "Левый стик по Y"
+
+msgid "Right Stick X"
+msgstr "Правый стик по X"
+
+msgid "Right Stick Y"
+msgstr "Правый стик по Y"
+
+msgid "Default Mouse"
+msgstr "Основная мышь"
+
+msgid "Mouse %d"
+msgstr "Мышь %d"
+
+msgid "Flycast Error"
+msgstr "Ошибка Flycast"
+
+msgid "No Audio"
+msgstr "Без звука"
+
+msgid "Automatic AAudio / OpenSL selection"
+msgstr "Автовыбор AAudio или OpenSL"
+
+msgid "Can't find Pictures library"
+msgstr "Не найдена папка изображений"
+
+msgid "Can't read directory %s"
+msgstr "Не удалось прочитать папку %s"
+
+msgid "Cannot stat %s"
+msgstr "Не удалось получить сведения о %s"
+
+msgid "Invalid device %s"
+msgstr "Некорректное устройство %s"
+
+msgid "Cannot get attributes of %s"
+msgstr "Не удалось получить атрибуты %s"
+
+msgid "Invalid file name %s"
+msgstr "Некорректное имя файла %s"
+
+msgid "Unknown disk format"
+msgstr "Неизвестный формат диска"
+
+msgid "This media cannot be loaded"
+msgstr "Не удалось загрузить носитель"
+
+msgid "Cannot open CUE file %s"
+msgstr "Не удалось открыть файл CUE %s"
+
+msgid "CUE parse error: CUE file too big"
+msgstr "Файл CUE слишком большой"
+
+msgid "Invalid CUE file"
+msgstr "Некорректный файл CUE"
+
+msgid "CUE file: cannot open track %s"
+msgstr "В CUE не открывается дорожка %s"
+
+msgid "CUE file: track has unknown sector type: %s"
+msgstr "В CUE неизвестный тип сектора дорожки %s"
+
+msgid "CUE parse error: failed to parse or invalid file with 0 tracks"
+msgstr "Ошибка чтения CUE или нет дорожек"
+
+msgid "CUE parse error: less than 3 tracks"
+msgstr "В CUE меньше трёх дорожек"
+
+msgid "chd: track type %s is not supported"
+msgstr "CHD не поддерживает дорожки типа %s"
+
+msgid "Cannot open CHD file %s"
+msgstr "Не удалось открыть файл CHD %s"
+
+msgid "Invalid CHD file %s"
+msgstr "Некорректный файл CHD %s"
+
+msgid "Invalid hunkbytes for CHD file %s"
+msgstr "Неверный размер блока в файле CHD %s"
+
+msgid "Unexpected track number"
+msgstr "Неожиданный номер дорожки"
+
+msgid "Unsupported subtype or pre/postgap"
+msgstr "Неподдерживаемый подтип или пауза между дорожками"
+
+msgid "Invalid CHD: less than 3 tracks"
+msgstr "В CHD меньше трёх дорожек"
+
+msgid "Invalid CHD: no track found"
+msgstr "В CHD не найдено дорожек"
+
+msgid "Cannot open GDI file %s"
+msgstr "Не удалось открыть файл GDI %s"
+
+msgid "GDI file too big"
+msgstr "Файл GDI слишком большой"
+
+msgid "Invalid GDI file"
+msgstr "Некорректный файл GDI"
+
+msgid "GDI file: Cannot open track %s"
+msgstr "В GDI не открывается дорожка %s"
+
+msgid "Cannot open CDI file %s"
+msgstr "Не удалось открыть файл CDI %s"
+
+msgid "Invalid CDI file %s"
+msgstr "Некорректный файл CDI %s"
+
+msgid "Invalid CDI image"
+msgstr "Некорректный образ CDI"
+
+msgid "Invalid CDI sector size"
+msgstr "Неверный размер сектора CDI"
+
+msgid "Cannot re-open CDI file"
+msgstr "Не удалось повторно открыть CDI"
+
+msgid "Card ejected"
+msgstr "Карта извлечена"
+
+msgid "Speed: %3d"
+msgstr "Скорость %3d"
+
+msgid "Print out saved"
+msgstr "Распечатка сохранена"
+
+msgid "SystemSP: Cannot open CompactFlash file %s"
+msgstr "SystemSP не может открыть файл CompactFlash %s"
+
+msgid "Network started"
+msgstr "Сетевой режим запущен"
+
+msgid "Memory allocation failed"
+msgstr "Не удалось выделить память"
+
+msgid "Error: cannot load BIOS %s"
+msgstr "Не удалось загрузить BIOS %s"
+
+msgid "Unknown game"
+msgstr "Неизвестная игра"
+
+msgid "Cannot open %s or %s"
+msgstr "Не удалось открыть %s или %s"
+
+msgid "Cannot open %s"
+msgstr "Не удалось открыть %s"
+
+msgid "Invalid ROM"
+msgstr "Некорректный ROM"
+
+msgid "Cannot find %s"
+msgstr "Не удалось найти %s"
+
+msgid "Invalid ROM: truncated %s"
+msgstr "Файл ROM обрезан (%s)"
+
+msgid "Error: cannot load BIOS from naomi.zip"
+msgstr "Не удалось загрузить BIOS из naomi.zip"
+
+msgid "Error: can't open %s"
+msgstr "Не удаётся открыть %s"
+
+msgid "Error: Invalid LST file"
+msgstr "Некорректный файл LST"
+
+msgid "Invalid empty ROM"
+msgstr "Пустой ROM"
+
+msgid "Out of memory"
+msgstr "Недостаточно памяти"
+
+msgid "Error: Failed to load BIN/DAT file"
+msgstr "Не удалось загрузить файл BIN/DAT"
+
+msgid "Left"
+msgstr "Влево"
+
+msgid "Right"
+msgstr "Вправо"
+
+msgid "Calibration done"
+msgstr "Калибровка завершена"
+
+msgid "Calibrating the wheel. Keep it centered."
+msgstr "Идёт калибровка руля. Удерживайте руль по центру."
+
+msgid "Naomi GDROM: Cannot open %s.chd"
+msgstr "Naomi GD-ROM не может открыть %s.chd"
+
+msgid "Naomi GDROM: Could not find the file to decrypt."
+msgstr "Naomi GD-ROM не нашёл файл для расшифровки."
+
+msgid "Center"
+msgstr "По центру"
+
+msgid "Reboot to BIOS"
+msgstr "Перезагрузить в BIOS"
+
+msgid "Failed to open ELF %s"
+msgstr "Не удалось открыть ELF %s"
+
+msgid "Failed to locate bootfile %s"
+msgstr "Не найден загрузочный файл %s"
+
+msgid "Naomi boot failure"
+msgstr "Ошибка загрузки Naomi"
+
+msgid "Invalid cart size"
+msgstr "Неверный размер картриджа"
+
+msgid "Invalid cheat code"
+msgstr "Некорректный чит-код"
+
+msgid "Missing value"
+msgstr "Отсутствует значение"
+
+msgid "Missing values"
+msgstr "Отсутствуют значения"
+
+msgid "Missing address or value"
+msgstr "Отсутствует адрес или значение"
+
+msgid "Unsupported cheat type"
+msgstr "Неподдерживаемый тип чит-кода"
+
+msgid "Missing count or value"
+msgstr "Отсутствует количество или значение"
+
+msgid "Missing count or destination address"
+msgstr "Отсутствует количество или адрес назначения"
+
+msgid "Master codes aren't supported"
+msgstr "Мастер-коды не поддерживаются"
+
+msgid "Unsupported conditional code"
+msgstr "Неподдерживаемый условный код"
+
+msgid "Missing test address"
+msgstr "Не указан адрес проверки"
+
+msgid "Can't save cheat file"
+msgstr "Не удалось сохранить файл чит-кодов"
+
+msgid "Graphics API"
+msgstr "Графический API"
+
+msgid "MoltenVK: An implementation of Vulkan that runs on Apple's Metal graphics framework"
+msgstr "MoltenVK позволяет использовать Vulkan через Metal на устройствах Apple"
+
+msgid "Transparent Sorting"
+msgstr "Сортировка прозрачных полигонов"
+
+msgid "Per Triangle"
+msgstr "По треугольникам"
+
+msgid "Sort transparent polygons per triangle. Fast but may produce graphical glitches"
+msgstr "Сортировка прозрачных полигонов по треугольникам. Быстрый режим, возможны артефакты."
+
+msgid "Per Strip"
+msgstr "По полосам"
+
+msgid "Sort transparent polygons per strip. Faster but may produce graphical glitches"
+msgstr "Сортировка по полосам треугольников. Ещё быстрее, возможны артефакты."
+
+msgid "Per Pixel"
+msgstr "Попиксельно"
+
+msgid "Sort transparent polygons per pixel. Slower but accurate"
+msgstr "Сортировка для каждого пикселя. Медленнее, но точнее."
+
+msgid "Rendering Options"
+msgstr "Настройки отрисовки"
+
+msgid "Half"
+msgstr "Половинное"
+
+msgid "Native"
+msgstr "Исходное"
+
+msgid "Internal Resolution"
+msgstr "Внутреннее разрешение"
+
+msgid "Internal render resolution. Higher is better, but more demanding on the GPU. Values higher than your display resolution (but no more than double your display resolution) can be used for supersampling, which provides high-quality antialiasing without reducing sharpness."
+msgstr "Чем выше разрешение отрисовки, тем больше нагрузка на графический процессор. Для чёткого сглаживания выберите разрешение выше экранного, но максимум вдвое."
+
+msgid "Integer Scaling"
+msgstr "Целочисленный масштаб"
+
+msgid "Scales the output by the maximum integer multiple allowed by the display resolution."
+msgstr "Увеличивает изображение в максимальное целое число раз, при котором оно помещается на экране."
+
+msgid "Linear Interpolation"
+msgstr "Линейная интерполяция"
+
+msgid "Scales the output with linear interpolation. Will use nearest neighbor interpolation otherwise. Disable with integer scaling."
+msgstr "Сглаживает изображение при масштабировании. При отключении выбирается ближайший пиксель. Для целочисленного масштаба рекомендуется отключить."
+
+msgid "VSync"
+msgstr "Вертикальная синхронизация"
+
+msgid "Synchronizes the frame rate with the screen refresh rate. Recommended"
+msgstr "Синхронизирует частоту кадров с частотой обновления экрана. Рекомендуется включить."
+
+msgid "Frame Pacing (Experimental)"
+msgstr "Равномерная подача кадров (экспериментально)"
+
+msgid "Provide the GPU with presentation timing for each frame to replicate original frame pacing."
+msgstr "Передаёт графическому процессору время показа каждого кадра, чтобы сохранить исходный ритм игры."
+
+msgid "Duplicate frames"
+msgstr "Повторять кадры"
+
+msgid "Duplicate frames on high refresh rate monitors (120 Hz and higher)"
+msgstr "Повторять кадры на экранах с частотой от 120 Гц"
+
+msgid "Show VMU In-game"
+msgstr "Показывать VMU в игре"
+
+msgid "Show the VMU LCD screens while in-game"
+msgstr "Показывать дисплеи VMU поверх изображения игры"
+
+msgid "Full Framebuffer Emulation"
+msgstr "Полная эмуляция кадрового буфера"
+
+msgid "Fully accurate VRAM framebuffer emulation. Helps games that directly access the framebuffer for special effects. Very slow and incompatible with upscaling and wide screen."
+msgstr "Точно эмулирует кадровый буфер видеопамяти. Помогает в играх с прямым доступом к нему для спецэффектов. Работает очень медленно и несовместима с повышением разрешения и широким экраном."
+
+msgid "Load Custom Textures"
+msgstr "Загружать пользовательские текстуры"
+
+msgid "Load custom/high-res textures from data/textures/<game id>"
+msgstr "Загружать заменённые текстуры из data/textures/<ID игры>"
+
+msgid "Preload Custom Textures"
+msgstr "Заранее загружать текстуры"
+
+msgid "Preload custom textures at game start. May improve performance but increases memory usage"
+msgstr "Загружать пользовательские текстуры при запуске игры. Может ускорить игру за счёт дополнительной памяти."
+
+msgid "Aspect Ratio"
+msgstr "Соотношение сторон"
+
+msgid "Widescreen"
+msgstr "Широкий экран"
+
+msgid "Draw geometry outside of the normal 4:3 aspect ratio. May produce graphical glitches in the revealed areas.\nAspect Fit and shows the full 16:9 content."
+msgstr "Показывает объекты за пределами исходного кадра 4:3. По краям возможны артефакты.\nВесь кадр 16:9 помещается на экране."
+
+msgid "Super Widescreen"
+msgstr "Сверхширокий экран"
+
+msgid "Use the full width of the screen or window when its aspect ratio is greater than 16:9.\nAspect Fill and remove black bars. Not compatible with integer scaling."
+msgstr "Использует всю ширину экрана или окна с пропорциями шире 16:9.\nУбирает чёрные полосы. Несовместимо с целочисленным масштабом."
+
+msgid "Widescreen Game Cheats"
+msgstr "Широкоэкранные патчи"
+
+msgid "Modify the game so that it displays in 16:9 anamorphic format and use horizontal screen stretching. Only some games are supported."
+msgstr "Переводит игру в анаморфный формат 16:9 и растягивает изображение по горизонтали. Поддерживается лишь в некоторых играх."
+
+msgid "Horizontal Stretching"
+msgstr "Растяжение по горизонтали"
+
+msgid "Stretch the screen horizontally"
+msgstr "Растянуть изображение по горизонтали"
+
+msgid "Rotate Screen 90°"
+msgstr "Повернуть экран на 90°"
+
+msgid "Rotate the screen 90° counterclockwise"
+msgstr "Повернуть изображение на 90° против часовой стрелки"
+
+msgid "Per Pixel Settings"
+msgstr "Попиксельная сортировка"
+
+msgid "512 MB"
+msgstr "512 МБ"
+
+msgid "1 GB"
+msgstr "1 ГБ"
+
+msgid "2 GB"
+msgstr "2 ГБ"
+
+msgid "4 GB"
+msgstr "4 ГБ"
+
+msgid "Pixel Buffer Size"
+msgstr "Размер пиксельного буфера"
+
+msgid "The size of the pixel buffer. May need to be increased when upscaling by a large factor."
+msgstr "При сильном повышении разрешения может потребоваться увеличить буфер."
+
+msgid "Maximum Layers"
+msgstr "Максимум слоёв"
+
+msgid "Maximum number of transparent layers. May need to be increased for some complex scenes. Decreasing it may improve performance."
+msgstr "Предел числа прозрачных слоёв. Для сложных сцен его можно увеличить. Снижение может ускорить отрисовку."
+
+msgid "Performance"
+msgstr "Производительность"
+
+msgid "Automatic Frame Skipping:"
+msgstr "Автопропуск кадров"
+
+msgid "Disabled"
+msgstr "Выключен"
+
+msgid "No frame skipping"
+msgstr "Показывать все кадры"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "Skip a frame when the GPU and CPU are both running slow"
+msgstr "Пропускать кадр, когда и центральный, и графический процессоры не успевают"
+
+msgid "Maximum"
+msgstr "Максимальный"
+
+msgid "Skip a frame when the GPU is running slow"
+msgstr "Пропускать кадр, когда графический процессор не успевает"
+
+msgid "Frame Skipping"
+msgstr "Пропуск кадров"
+
+msgid "Number of frames to skip between two actually rendered frames"
+msgstr "Количество пропускаемых кадров между двумя отображёнными кадрами"
+
+msgid "Shadows"
+msgstr "Тени"
+
+msgid "Enable modifier volumes, usually used for shadows"
+msgstr "Включить области модификации, обычно применяемые для теней"
+
+msgid "Fog"
+msgstr "Туман"
+
+msgid "Enable fog effects"
+msgstr "Включить эффекты тумана"
+
+msgid "Advanced"
+msgstr "Дополнительно"
+
+msgid "Delay Frame Swapping"
+msgstr "Задержать смену кадров"
+
+msgid "Useful to avoid flashing screen or glitchy videos. Not recommended on slow platforms"
+msgstr "Помогает при мерцании и искажениях видеороликов. Не рекомендуется на медленных устройствах."
+
+msgid "Fix Upscale Bleeding Edge"
+msgstr "Устранить швы при масштабировании"
+
+msgid "Helps with texture bleeding case when upscaling. Disabling it can help if pixels are warping when upscaling in 2D games (MVC2, CVS, KOF, etc.)"
+msgstr "Уменьшает просачивание соседних текстур. Если при повышении разрешения искажаются пиксели в 2D-играх (MVC2, CVS, KOF), попробуйте отключить."
+
+msgid "Native Depth Interpolation"
+msgstr "Исходная интерполяция глубины"
+
+msgid "Helps with texture corruption and depth issues on AMD GPUs. Can also help Intel GPUs in some cases."
+msgstr "Помогает устранить искажения текстур и ошибки глубины на видеокартах AMD и иногда Intel."
+
+msgid "Copy Rendered Textures to VRAM"
+msgstr "Копировать отрисованные текстуры в видеопамять"
+
+msgid "Copy rendered-to textures back to VRAM. Slower but accurate"
+msgstr "Записывать результат отрисовки в текстуры обратно в видеопамять. Точнее, но медленнее."
+
+msgid "Anisotropic Filtering"
+msgstr "Анизотропная фильтрация"
+
+msgid "Higher values make textures viewed at oblique angles look sharper, but are more demanding on the GPU. This option only has a visible impact on mipmapped textures."
+msgstr "Чем выше значение, тем чётче текстуры под углом и выше нагрузка на GPU. Эффект виден только на текстурах с мип-картами."
+
+msgid "Texture Filtering:"
+msgstr "Фильтрация текстур"
+
+msgid "Default"
+msgstr "По умолчанию"
+
+msgid "Use the game's default texture filtering"
+msgstr "Использовать параметры фильтрации самой игры"
+
+msgid "Force Nearest-Neighbor"
+msgstr "Ближайший пиксель"
+
+msgid "Force nearest-neighbor filtering for all textures. Crisper appearance, but may cause various rendering issues. This option usually does not affect performance."
+msgstr "Применять метод ближайшего соседа ко всем текстурам. Изображение резче, но возможны артефакты. Обычно не влияет на скорость."
+
+msgid "Force Linear"
+msgstr "Линейная"
+
+msgid "Force linear filtering for all textures. Smoother appearance, but may cause various rendering issues. This option usually does not affect performance."
+msgstr "Применять линейную фильтрацию ко всем текстурам. Изображение мягче, но возможны артефакты. Обычно не влияет на скорость."
+
+msgid "Show FPS Counter"
+msgstr "Счётчик FPS"
+
+msgid "Show on-screen frame/sec counter"
+msgstr "Показывать частоту кадров на экране"
+
+msgid "Video Routing (Syphon)"
+msgstr "Передача видео (Syphon)"
+
+msgid "Video Routing (Spout)"
+msgstr "Передача видео (Spout)"
+
+msgid "Video Routing (Only available with OpenGL or DirectX 11)"
+msgstr "Передача видео (только OpenGL или DirectX 11)"
+
+msgid "Send video content to another program"
+msgstr "Передавать изображение другой программе"
+
+msgid "e.g. Route GPU texture to OBS Studio directly instead of using CPU intensive Display/Window Capture"
+msgstr "Например, можно передавать текстуру напрямую в OBS Studio и снизить нагрузку на процессор при захвате экрана."
+
+msgid "Scale down before sending"
+msgstr "Уменьшать перед отправкой"
+
+msgid "Could increase performance when sharing a smaller texture, YMMV"
+msgstr "Передача текстуры меньшего размера может повысить производительность."
+
+msgid "Output vertical resolution"
+msgstr "Высота выходного изображения"
+
+msgid "Output texture size: %d x %d"
+msgstr "Размер выходной текстуры %d × %d"
+
+msgid "Set"
+msgstr "Задать"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Select a Content Folder"
+msgstr "Выберите папку с играми"
+
+msgid "System Default"
+msgstr "Как в системе"
+
+msgid "UI Language"
+msgstr "Язык интерфейса"
+
+msgid "Japanese"
+msgstr "Японский"
+
+msgid "English"
+msgstr "Английский"
+
+msgid "German"
+msgstr "Немецкий"
+
+msgid "French"
+msgstr "Французский"
+
+msgid "Spanish"
+msgstr "Испанский"
+
+msgid "Italian"
+msgstr "Итальянский"
+
+msgid "Dreamcast Language"
+msgstr "Язык Dreamcast"
+
+msgid "The language as configured in the Dreamcast BIOS"
+msgstr "Язык, установленный в BIOS Dreamcast"
+
+msgid "Broadcast"
+msgstr "Телестандарт"
+
+msgid "TV broadcasting standard for non-VGA modes"
+msgstr "Стандарт ТВ-сигнала для режимов без VGA"
+
+msgid "Japan"
+msgstr "Япония"
+
+msgid "USA"
+msgstr "США"
+
+msgid "Europe"
+msgstr "Европа"
+
+msgctxt "region"
+msgid "Export"
+msgstr "Экспортный"
+
+msgid "Korea"
+msgstr "Корея"
+
+msgid "Region"
+msgstr "Регион"
+
+msgid "BIOS region"
+msgstr "Регион BIOS"
+
+msgid "VGA"
+msgstr "VGA"
+
+msgid "RGB Component"
+msgstr "Компонентный RGB"
+
+msgid "TV Composite"
+msgstr "Композитный ТВ"
+
+msgid "Cable"
+msgstr "Кабель"
+
+msgid "Video connection type"
+msgstr "Тип видеоподключения"
+
+msgid "Content Location"
+msgstr "Расположение игр"
+
+msgid "Rescan Content"
+msgstr "Обновить список игр"
+
+msgid "The folders where your games are stored"
+msgstr "Папки, в которых хранятся игры"
+
+msgid "Data Folder"
+msgstr "Папка данных"
+
+msgid "The folder containing BIOS files, as well as saved VMUs and states"
+msgstr "Папка с BIOS, образами VMU и сохранёнными состояниями"
+
+msgid "Home Folder"
+msgstr "Домашняя папка"
+
+msgctxt "action"
+msgid "Import"
+msgstr "Импорт"
+
+msgctxt "action"
+msgid "Export"
+msgstr "Экспорт"
+
+msgid "Reveal in Finder"
+msgstr "Показать в Finder"
+
+msgid "The folder where Flycast saves configuration files and VMUs. BIOS files should be in a subfolder named \"data\""
+msgstr "Папка для конфигурации Flycast и образов VMU. Файлы BIOS поместите в подпапку «data»."
+
+msgid "Box Art Game List"
+msgstr "Обложки в списке игр"
+
+msgid "Display game cover art in the game list."
+msgstr "Показывать обложки в списке игр"
+
+msgid "Fetch Box Art"
+msgstr "Загружать обложки"
+
+msgid "Fetch cover images from TheGamesDB.net."
+msgstr "Загружать обложки с TheGamesDB.net"
+
+msgid "UI Scaling"
+msgstr "Масштаб интерфейса"
+
+msgid "Adjust the size of UI elements and fonts."
+msgstr "Размер элементов интерфейса и шрифтов"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dreamcast"
+msgstr "Dreamcast"
+
+msgid "High Contrast"
+msgstr "Высокая контрастность"
+
+msgid "Nintendo"
+msgstr "Nintendo"
+
+msgid "Aqua Chill"
+msgstr "Прохладная бирюза"
+
+msgid "UI Theme"
+msgstr "Тема интерфейса"
+
+msgid "Select the UI color theme."
+msgstr "Выберите цветовую тему интерфейса."
+
+msgid "Hide Legacy Naomi Roms"
+msgstr "Скрывать устаревшие ROM Naomi"
+
+msgid "Hide .bin, .dat and .lst files from the content browser"
+msgstr "Не показывать файлы .bin, .dat и .lst в списке игр"
+
+msgid "Use SAF File Picker"
+msgstr "Выбор файлов через SAF"
+
+msgid "Use Android Storage Access Framework file picker to select folders and files. Ignored on Android 10 and later."
+msgstr "Использовать системный выбор файлов и папок Android SAF. На Android 10 и новее настройка игнорируется."
+
+msgid "Automatic State:"
+msgstr "Автосохранение состояния"
+
+msgid "Load"
+msgstr "Загрузка"
+
+msgid "Load the last saved state of the game when starting"
+msgstr "При запуске игры восстанавливать последнее сохранённое состояние"
+
+msgid "Save"
+msgstr "Сохранение"
+
+msgid "Save the state of the game when stopping"
+msgstr "При выходе из игры сохранять состояние"
+
+msgid "Naomi Free Play"
+msgstr "Бесплатная игра на Naomi"
+
+msgid "Configure Naomi games in Free Play mode."
+msgstr "Включить режим Free Play в играх Naomi."
+
+msgid "Discord Presence"
+msgstr "Статус Discord"
+
+msgid "Show which game you are playing on Discord"
+msgstr "Показывать в Discord запущенную игру"
+
+msgid "Enable RetroAchievements"
+msgstr "Включить RetroAchievements"
+
+msgid "Track your game achievements using RetroAchievements.org"
+msgstr "Отслеживать достижения через RetroAchievements.org"
+
+msgid "Enable RetroAchievements hardcore mode. Using cheats and loading a state are not allowed in this mode."
+msgstr "В хардкорном режиме RetroAchievements запрещены чит-коды и загрузка состояний."
+
+msgid "Username"
+msgstr "Имя пользователя"
+
+msgid "Authentication successful"
+msgstr "Вход выполнен"
+
+msgid "Logout"
+msgstr "Выйти из аккаунта"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Authenticating..."
+msgstr "Выполняется вход…"
+
+msgid "Login"
+msgstr "Войти"
+
+msgid "Custom Paths"
+msgstr "Свои пути"
+
+msgid "BIOS Folders"
+msgstr "Папки BIOS"
+
+msgid "Select a BIOS folder"
+msgstr "Выберите папку BIOS"
+
+msgid "Folders containing BIOS files (e.g. dc_boot.bin or dc_bios.bin) and arcade BIOS"
+msgstr "Папки с BIOS Dreamcast (например, dc_boot.bin или dc_bios.bin) и аркадных систем"
+
+msgid "VMU Folder"
+msgstr "Папка VMU"
+
+msgid "Select the VMU folder"
+msgstr "Выберите папку VMU"
+
+msgid "Folder where VMU (.bin) saves are stored"
+msgstr "Папка с картами памяти VMU (.bin)"
+
+msgid "Savestate Folders"
+msgstr "Папки состояний"
+
+msgid "Select a savestate folder"
+msgstr "Выберите папку состояний"
+
+msgid "Folders for save states. First path is used for new states; all are searched when loading"
+msgstr "Новые состояния записываются в первую папку. При загрузке поиск идёт во всех папках."
+
+msgid "Game Save Folder"
+msgstr "Папка сохранений"
+
+msgid "Select the game save folder"
+msgstr "Выберите папку сохранений"
+
+msgid "Folder for game save data (e.g. arcade NVRAM)"
+msgstr "Папка игровых данных, например NVRAM аркадных автоматов"
+
+msgid "Texture Pack Folders"
+msgstr "Папки наборов текстур"
+
+msgid "Select a texture pack folder"
+msgstr "Выберите папку набора текстур"
+
+msgid "Folders containing textures/<gameId> or <gameId> under a textures subfolder"
+msgstr "Папки с текстурами в textures/<ID игры> или <ID игры> внутри папки textures"
+
+msgid "Texture Dump Folder"
+msgstr "Папка выгрузки текстур"
+
+msgid "Select the texture dump folder"
+msgstr "Выберите папку выгрузки текстур"
+
+msgid "Folder where texture dumps are saved. Game-specific subfolders will be created automatically"
+msgstr "Папка для извлечённых текстур. Для каждой игры автоматически создаётся подпапка."
+
+msgid "Box Art Folder"
+msgstr "Папка обложек"
+
+msgid "Select the box art folder"
+msgstr "Выберите папку обложек"
+
+msgid "Folder containing box art images (png/jpg). If empty, Flycast will use the default Home Folder/boxart for downloads and generated art"
+msgstr "Папка с обложками PNG или JPG. По умолчанию загруженные и созданные обложки хранятся в подпапке boxart домашней папки."
+
+msgid "Controller Mapping Folders"
+msgstr "Папки раскладок управления"
+
+msgid "Select a controller mapping folder"
+msgstr "Выберите папку раскладок"
+
+msgid "Folders containing controller mapping files (.cfg). The emulator also looks in Home Folder/mappings. Per-game mappings are suffixed with _<gameId>.cfg"
+msgstr "Папки с раскладками (.cfg). Также проверяется подпапка mappings домашней папки. Имена раскладок для отдельных игр заканчиваются на _<ID игры>.cfg."
+
+msgid "Cheat Folders"
+msgstr "Папки чит-кодов"
+
+msgid "Select a cheat folder"
+msgstr "Выберите папку чит-кодов"
+
+msgid "Folders containing cheat files (.cht/.txt) named with the game ID. Flycast will auto-load matching files if present"
+msgstr "Папки с чит-кодами (.cht или .txt). Flycast автоматически загружает файлы с именем, совпадающим с ID игры."
+
+msgid "P2"
+msgstr "P2"
+
+msgid "P1"
+msgstr "P1"
+
+msgid "Dreamcast BIOS"
+msgstr "BIOS Dreamcast"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Sega Controller"
+msgstr "Геймпад Sega"
+
+msgid "Light Gun"
+msgstr "Световой пистолет"
+
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+msgid "Mouse"
+msgstr "Мышь"
+
+msgid "Twin Stick"
+msgstr "Двойной джойстик"
+
+msgid "Arcade/Ascii Stick"
+msgstr "Аркадный стик / Ascii Stick"
+
+msgid "Maracas Controller"
+msgstr "Маракасы"
+
+msgid "Fishing Controller"
+msgstr "Удочка"
+
+msgid "Pop'n Music controller"
+msgstr "Контроллер Pop’n Music"
+
+msgid "Racing Controller"
+msgstr "Руль"
+
+msgid "Densha de Go! Controller"
+msgstr "Контроллер Densha de Go!"
+
+msgid "Panther DC/Full Controller"
+msgstr "Panther DC / полный контроллер"
+
+msgid "DreamParaPara Controller"
+msgstr "Контроллер DreamParaPara"
+
+msgid "Sega VMU"
+msgstr "Sega VMU"
+
+msgid "Vibration Pack"
+msgstr "Вибромодуль"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "DreamPotato"
+msgstr "DreamPotato"
+
+msgid "All"
+msgstr "Все"
+
+msgid "Directions"
+msgstr "Направления"
+
+msgid "Up"
+msgstr "Вверх"
+
+msgid "Down"
+msgstr "Вниз"
+
+msgid "Thumbstick Up"
+msgstr "Левый стик вверх"
+
+msgid "Thumbstick Down"
+msgstr "Левый стик вниз"
+
+msgid "Thumbstick Left"
+msgstr "Левый стик влево"
+
+msgid "Thumbstick Right"
+msgstr "Левый стик вправо"
+
+msgid "R.Thumbstick Up"
+msgstr "Правый стик вверх"
+
+msgid "R.Thumbstick Down"
+msgstr "Правый стик вниз"
+
+msgid "R.Thumbstick Left"
+msgstr "Правый стик влево"
+
+msgid "R.Thumbstick Right"
+msgstr "Правый стик вправо"
+
+msgid "Axis 3 Up"
+msgstr "Ось 3 вверх"
+
+msgid "Axis 3 Down"
+msgstr "Ось 3 вниз"
+
+msgid "Axis 3 Left"
+msgstr "Ось 3 влево"
+
+msgid "Axis 3 Right"
+msgstr "Ось 3 вправо"
+
+msgid "Buttons"
+msgstr "Кнопки"
+
+msgid "Triggers"
+msgstr "Триггеры"
+
+msgid "Left Trigger"
+msgstr "Левый триггер"
+
+msgid "Right Trigger"
+msgstr "Правый триггер"
+
+msgid "Left Trigger 2"
+msgstr "Левый триггер 2"
+
+msgid "Right Trigger 2"
+msgstr "Правый триггер 2"
+
+msgid "System Buttons"
+msgstr "Системные кнопки"
+
+msgid "Reload"
+msgstr "Перезарядка"
+
+msgid "Emulator"
+msgstr "Эмулятор"
+
+msgid "Menu"
+msgstr "Меню"
+
+msgid "Exit"
+msgstr "Выход"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Fast-forward"
+msgstr "Ускорение"
+
+msgid "Load State"
+msgstr "Загрузить состояние"
+
+msgid "Save State"
+msgstr "Сохранить состояние"
+
+msgid "Load State in RAM"
+msgstr "Загрузить состояние из ОЗУ"
+
+msgid "Save State in RAM"
+msgstr "Сохранить состояние в ОЗУ"
+
+msgid "Next Save State Slot"
+msgstr "Следующий слот состояния"
+
+msgid "Previous Save State Slot"
+msgstr "Предыдущий слот состояния"
+
+msgid "Bypass Emulated Keyboard"
+msgstr "Отключить перехват клавиш эмулятором"
+
+msgid "Save Screenshot"
+msgstr "Сделать снимок экрана"
+
+msgid "Button 1"
+msgstr "Кнопка 1"
+
+msgid "Button 2"
+msgstr "Кнопка 2"
+
+msgid "Button 3"
+msgstr "Кнопка 3"
+
+msgid "Button 4"
+msgstr "Кнопка 4"
+
+msgid "Button 5"
+msgstr "Кнопка 5"
+
+msgid "Button 6"
+msgstr "Кнопка 6"
+
+msgid "Button 7"
+msgstr "Кнопка 7"
+
+msgid "Button 8"
+msgstr "Кнопка 8"
+
+msgid "Coin"
+msgstr "Монета"
+
+msgid "Service"
+msgstr "Сервис"
+
+msgid "Test"
+msgstr "Тест"
+
+msgid "Insert Card"
+msgstr "Вставить карту"
+
+msgid "Map Control"
+msgstr "Назначить управление"
+
+msgid "Waiting for control '%s'..."
+msgstr "Ожидание ввода для «%s»…"
+
+msgid "Time out in %d s"
+msgstr "Осталось %d с"
+
+msgid "Current inputs:"
+msgstr "Текущие назначения"
+
+msgid "Confirm"
+msgstr "Подтвердить"
+
+msgid "Sequential"
+msgstr "По порядку"
+
+msgid "When checked, this combo will only activate when all keys are pressed in the given sequence.\nWhen not checked, the combo will activate when all keys are pressed in any order."
+msgstr "Если включено, кнопки комбинации нужно нажать в заданной последовательности.\nЕсли выключено, порядок нажатия не важен."
+
+msgid "Controller Mapping"
+msgstr "Назначение кнопок"
+
+msgid "Map"
+msgstr "Назначить"
+
+msgid "Unmap"
+msgstr "Снять"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Port"
+msgstr "Порт"
+
+msgid "Dreamcast Controls"
+msgstr "Управление Dreamcast"
+
+msgid "Delete Game Config"
+msgstr "Удалить профиль игры"
+
+msgid "Make Game Config"
+msgstr "Создать профиль игры"
+
+msgid "Reset..."
+msgstr "Сбросить…"
+
+msgid "Confirm Reset"
+msgstr "Подтверждение сброса"
+
+msgid "Are you sure you want to reset the mappings to default?"
+msgstr "Восстановить стандартные назначения кнопок?"
+
+msgid "Controller Type:"
+msgstr "Тип контроллера"
+
+msgid "Gamepad"
+msgstr "Геймпад"
+
+msgid "Arcade / Hit Box"
+msgstr "Аркадный стик / Hit Box"
+
+msgid "Yes"
+msgstr "Да"
+
+msgid "No"
+msgstr "Нет"
+
+msgid "Arcade Controls"
+msgstr "Аркадное управление"
+
+msgid "Gamepad Settings"
+msgstr "Настройки геймпада"
+
+msgid "Haptic"
+msgstr "Тактильный отклик"
+
+msgid "Power"
+msgstr "Сила"
+
+msgid "Haptic feedback power"
+msgstr "Сила тактильного отклика"
+
+msgid "View"
+msgstr "Вид"
+
+msgid "Transparency"
+msgstr "Прозрачность"
+
+msgid "Virtual gamepad buttons transparency"
+msgstr "Прозрачность кнопок экранного геймпада"
+
+msgid "Select a PNG file"
+msgstr "Выберите файл PNG"
+
+msgid "Choose Image..."
+msgstr "Выбрать изображение…"
+
+msgid "Use Default"
+msgstr "По умолчанию"
+
+msgid "Rumble"
+msgstr "Вибрация"
+
+msgid "Rumble power"
+msgstr "Сила вибрации"
+
+msgid "Thumbsticks"
+msgstr "Стики"
+
+msgid "Dead zone"
+msgstr "Мёртвая зона"
+
+msgid "Minimum deflection to register as input"
+msgstr "Минимальное отклонение стика для регистрации ввода"
+
+msgid "Saturation"
+msgstr "Насыщение"
+
+msgid "Value sent to the game at 100% thumbstick deflection. Values greater than 100% will saturate before full deflection of the thumbstick."
+msgstr "Значение при полном отклонении стика (100%). При значении выше 100% максимум будет достигнут раньше."
+
+msgid "Physical Devices"
+msgstr "Физические устройства"
+
+msgid "System"
+msgstr "Система"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "DreamLink: %s"
+msgstr "DreamLink %s"
+
+msgid "Edit Layout"
+msgstr "Изменить раскладку"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Mouse sensitivity"
+msgstr "Чувствительность мыши"
+
+msgid "Use Raw Input"
+msgstr "Прямой ввод"
+
+msgid "Supports multiple pointing devices (mice, light guns) and keyboards"
+msgstr "Позволяет использовать несколько мышей, световых пистолетов и клавиатур"
+
+msgid "Dreamcast Devices"
+msgstr "Устройства Dreamcast"
+
+msgid "Port %c"
+msgstr "Порт %c"
+
+msgid "Crosshair color"
+msgstr "Цвет прицела"
+
+msgid "Crosshair"
+msgstr "Прицел"
+
+msgid "Per Game VMU A1"
+msgstr "Отдельная VMU A1 для каждой игры"
+
+msgid "When enabled, each game has its own VMU on port 1 of controller A."
+msgstr "У каждой игры будет своя карта VMU в первом слоте контроллера A."
+
+msgid "Use Physical VMU Storage"
+msgstr "Использовать физическую VMU"
+
+msgid "Enables read and write access to physical VMU storage via DreamPicoPort or DreamPotato. This is not compatible with load state events."
+msgstr "Разрешает чтение и запись на физическую карту через DreamPicoPort или DreamPotato. Несовместимо с загрузкой состояний."
+
+msgid "Crosshair Size"
+msgstr "Размер прицела"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "You have unlocked %d of %d achievements and %d of %d points."
+msgstr "Получено достижений %d из %d, очков %d из %d."
+
+msgid "Locked"
+msgstr "Заблокировано"
+
+msgid "Active Challenges"
+msgstr "Активные испытания"
+
+msgid "Almost There"
+msgstr "Почти готово"
+
+msgid "Unlocked"
+msgstr "Получено"
+
+msgid "Recently Unlocked"
+msgstr "Недавно полученные"
+
+msgid "Renderer error:"
+msgstr "Ошибка отрисовки"
+
+msgid "The game has been paused but it is recommended to restart Flycast"
+msgstr "Игра приостановлена. Рекомендуется перезапустить Flycast."
+
+msgid "Renderer initialization failed.\nPlease select a different graphics API"
+msgstr "Не удалось запустить отрисовку.\nВыберите другой графический API."
+
+msgid "Flycast has stopped."
+msgstr "Flycast остановлен."
+
+msgid "Resume"
+msgstr "Продолжить"
+
+msgid "Cheats"
+msgstr "Чит-коды"
+
+msgid "Achievements"
+msgstr "Достижения"
+
+msgid "Barcode Card"
+msgstr "Карта со штрихкодом"
+
+msgid "Insert Disk"
+msgstr "Вставить диск"
+
+msgid "Eject Disk"
+msgstr "Извлечь диск"
+
+msgid "Close Game"
+msgstr "Закрыть игру"
+
+msgid "Slot %d"
+msgstr "Слот %d"
+
+msgid "Empty"
+msgstr "Пусто"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Incorrect Content Location?"
+msgstr "Неверно указана папка с играми?"
+
+msgid "Scanned %d folders but no game can be found!"
+msgstr "Проверено папок %d. Игры не найдены."
+
+msgid "Reselect"
+msgstr "Выбрать заново"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "GAMES"
+msgstr "ИГРЫ"
+
+msgid "Filter"
+msgstr "Фильтр"
+
+msgid "Load..."
+msgstr "Загрузить…"
+
+msgid "Your game list is empty"
+msgstr "Список игр пуст"
+
+msgid "Add Game Folder"
+msgstr "Добавить папку с играми"
+
+msgid "Invalid selection:"
+msgstr "Некорректный выбор"
+
+msgid "Flycast cannot write to this folder."
+msgstr "У Flycast нет прав на запись в эту папку."
+
+msgid "Select Flycast Home Folder"
+msgstr "Выберите домашнюю папку Flycast"
+
+msgid "Starting..."
+msgstr "Запуск…"
+
+msgid "Starting Network..."
+msgstr "Запуск сети…"
+
+msgid "Press Start to start the game now."
+msgstr "Нажмите Start для немедленного запуска игры."
+
+msgid "Start Now"
+msgstr "Запустить сейчас"
+
+msgid "Loading..."
+msgstr "Загрузка…"
+
+msgid "Preloading custom textures"
+msgstr "Предварительная загрузка текстур"
+
+msgid "Preparing..."
+msgstr "Подготовка…"
+
+msgid "Save state slot %d"
+msgstr "Слот состояния %d"
+
+msgid "No screenshot available"
+msgstr "Снимка экрана нет"
+
+msgid "Screenshot saved"
+msgstr "Снимок экрана сохранён"
+
+msgid "Error saving screenshot"
+msgstr "Ошибка сохранения снимка экрана"
+
+msgid "Enable DSP"
+msgstr "Включить DSP"
+
+msgid "Enable the Dreamcast Digital Sound Processor. Only recommended on fast platforms"
+msgstr "Включить цифровой звуковой процессор Dreamcast. Рекомендуется только на мощных устройствах."
+
+msgid "Enable VMU Sounds"
+msgstr "Звуки VMU"
+
+msgid "Play VMU beeps when enabled."
+msgstr "Воспроизводить звуковые сигналы карты VMU."
+
+msgid "Volume Level"
+msgstr "Громкость"
+
+msgid "Adjust the emulator's audio level"
+msgstr "Громкость звука эмулятора"
+
+msgid "Automatic Latency"
+msgstr "Автоматическая задержка"
+
+msgid "Automatically set audio latency. Recommended"
+msgstr "Автоматически подбирать задержку звука. Рекомендуется включить."
+
+msgid "Latency"
+msgstr "Задержка"
+
+msgid "Sets the maximum audio latency. Not supported by all audio drivers."
+msgstr "Максимальная задержка звука. Поддерживается не всеми аудиодрайверами."
+
+msgid "Audio Driver"
+msgstr "Аудиодрайвер"
+
+msgid "auto - Automatic driver selection"
+msgstr "Автовыбор драйвера"
+
+msgid "The audio driver to use"
+msgstr "Аудиодрайвер для вывода звука"
+
+msgid "ADD CHEAT"
+msgstr "ДОБАВИТЬ ЧИТ-КОД"
+
+msgid "Code"
+msgstr "Код"
+
+msgid "Select a cheat file"
+msgstr "Выберите файл чит-кодов"
+
+msgid "CHEATS"
+msgstr "ЧИТ-КОДЫ"
+
+msgid "(No cheat loaded)"
+msgstr "Чит-коды не загружены"
+
+msgid "CPU Mode"
+msgstr "Режим процессора"
+
+msgid "Dynarec"
+msgstr "Динамическая рекомпиляция"
+
+msgid "Use the dynamic recompiler. Recommended in most cases"
+msgstr "Использовать динамический рекомпилятор. Рекомендуется в большинстве случаев."
+
+msgid "Interpreter"
+msgstr "Интерпретатор"
+
+msgid "Use the interpreter. Very slow but may help in case of a dynarec problem"
+msgstr "Работает очень медленно, но может помочь при сбоях динамического рекомпилятора."
+
+msgid "SH4 Clock"
+msgstr "Частота SH4"
+
+msgid "Over/Underclock the main SH4 CPU. Default is 200 MHz. Other values may crash, freeze or trigger unexpected nuclear reactions."
+msgstr "Частота основного процессора SH4. По умолчанию 200 МГц. Другие значения могут вызвать сбои и зависания."
+
+msgid "Other"
+msgstr "Прочее"
+
+msgid "HLE BIOS"
+msgstr "Эмуляция BIOS (HLE)"
+
+msgid "Force high-level BIOS emulation"
+msgstr "Всегда использовать высокоуровневую эмуляцию BIOS"
+
+msgid "Multi-threaded emulation"
+msgstr "Многопоточная эмуляция"
+
+msgid "Run the emulated CPU and GPU on different threads"
+msgstr "Эмулировать центральный и графический процессоры в разных потоках"
+
+msgid "Serial Console"
+msgstr "Последовательная консоль"
+
+msgid "Dump the Dreamcast serial console to stdout"
+msgstr "Направлять вывод последовательной консоли Dreamcast в stdout"
+
+msgid "Dreamcast 32MB RAM Mod"
+msgstr "Модификация Dreamcast с 32 МБ ОЗУ"
+
+msgid "Enables 32MB RAM Mod for Dreamcast. May affect compatibility"
+msgstr "Увеличивает объём ОЗУ Dreamcast до 32 МБ. Может повлиять на совместимость."
+
+msgid "Dump Textures"
+msgstr "Выгружать текстуры"
+
+msgid "Dump all textures into data/texdump/<game id>"
+msgstr "Сохранять все текстуры в data/texdump/<ID игры>"
+
+msgid "Dump Replaced Textures"
+msgstr "Выгружать заменённые текстуры"
+
+msgid "Always dump textures that are already replaced by custom textures"
+msgstr "Сохранять и те текстуры, для которых уже есть пользовательские замены"
+
+msgid "Discard Video and Animated Textures"
+msgstr "Пропускать видео и анимированные текстуры"
+
+msgid "Skip dumping video (YUV) and already updated textures"
+msgstr "Не выгружать видео (YUV) и уже обновлённые текстуры"
+
+msgid "Log to File"
+msgstr "Журнал в файл"
+
+msgid "Log debug information to flycast.log"
+msgstr "Записывать отладочные данные в flycast.log"
+
+msgid "Automatically Report Crashes"
+msgstr "Отправлять отчёты о сбоях"
+
+msgid "Automatically upload crash reports to sentry.io to help in troubleshooting. No personal information is included."
+msgstr "Автоматически отправлять отчёты на sentry.io для диагностики ошибок. Личные данные не включаются."
+
+msgid "Lua Scripting"
+msgstr "Сценарии Lua"
+
+msgid "Lua Filename"
+msgstr "Имя файла Lua"
+
+msgid "Specify lua filename to use. Should be located in Flycast config folder. Defaults to flycast.lua when empty."
+msgstr "Укажите имя сценария в папке настроек Flycast. По умолчанию используется flycast.lua."
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Controls"
+msgstr "Управление"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Audio"
+msgstr "Звук"
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "About"
+msgstr "О программе"
+
+msgid "Storage"
+msgstr "Хранилище"
+
+msgid ".. Up to Parent Folder"
+msgstr ".. На уровень выше"
+
+msgid "Select Current Folder"
+msgstr "Выбрать эту папку"
+
+msgid "(?)"
+msgstr "(?)"
+
+msgid "Reset"
+msgstr "Сбросить"
+
+msgid "Network Type"
+msgstr "Тип сети"
+
+msgid "Use native Dreamcast online features using the modem or Broadband Adapter"
+msgstr "Использовать сетевые функции Dreamcast через модем или широкополосный адаптер"
+
+msgid "Enable networking using GGPO"
+msgstr "Сетевая игра через GGPO"
+
+msgid "Enable networking for supported Naomi and Atomiswave games"
+msgstr "Сетевая игра для совместимых игр Naomi и Atomiswave"
+
+msgid "Battle Cable"
+msgstr "Соединительный кабель"
+
+msgid "Emulate the Taisen (Battle) null modem cable for games that support it"
+msgstr "Эмулировать кабель Taisen (Battle) для поддерживаемых игр"
+
+msgid "Configuration"
+msgstr "Конфигурация"
+
+msgid "Play as Player 1"
+msgstr "Играть за первого игрока"
+
+msgid "Deselect to play as player 2"
+msgstr "Снимите отметку, чтобы играть за второго игрока"
+
+msgid "Peer"
+msgstr "Второй игрок"
+
+msgid "Your peer IP address and optional port"
+msgstr "IP-адрес второго игрока и при необходимости порт"
+
+msgid "Frame Delay"
+msgstr "Задержка в кадрах"
+
+msgid "Sets Frame Delay, advisable for sessions with ping >100 ms"
+msgstr "Задаёт задержку в кадрах. Рекомендуется при пинге выше 100 мс."
+
+msgid "Left Thumbstick:"
+msgstr "Левый стик"
+
+msgid "Left thumbstick not used"
+msgstr "Не использовать левый стик"
+
+msgid "Horizontal"
+msgstr "По горизонтали"
+
+msgid "Use the left thumbstick horizontal axis only"
+msgstr "Использовать только горизонтальную ось левого стика"
+
+msgid "Full"
+msgstr "Обе оси"
+
+msgid "Use the left thumbstick horizontal and vertical axes"
+msgstr "Использовать горизонтальную и вертикальную оси левого стика"
+
+msgid "Enable Chat"
+msgstr "Включить чат"
+
+msgid "Open the chat window when a chat message is received"
+msgstr "Показывать окно чата при получении сообщения"
+
+msgid "Enable Chat Window Timeout"
+msgstr "Автозакрытие чата"
+
+msgid "Automatically close chat window after 20 seconds"
+msgstr "Автоматически закрывать чат через 20 секунд"
+
+msgid "Chat Window Timeout (seconds)"
+msgstr "Время показа чата (с)"
+
+msgid "Sets duration that chat window stays open after new message is received."
+msgstr "Сколько времени показывать чат после нового сообщения"
+
+msgid "Network Statistics"
+msgstr "Статистика сети"
+
+msgid "Display network statistics on screen"
+msgstr "Показывать сетевую статистику на экране"
+
+msgid "Network Role"
+msgstr "Роль в сети"
+
+msgid "Master"
+msgstr "Ведущий"
+
+msgid "Create a local server for Naomi network games"
+msgstr "Создать локальный сервер для сетевых игр Naomi"
+
+msgid "Slave"
+msgstr "Ведомый"
+
+msgid "Connect to the master server"
+msgstr "Подключиться к ведущему серверу"
+
+msgid "Satellite"
+msgstr "Наблюдатель"
+
+msgid "Live monitor for games that support it (Virtual-On Oratorio Tangram and Club Kart)"
+msgstr "Трансляция в поддерживаемых играх (Virtual-On Oratorio Tangram и Club Kart)"
+
+msgid "Server"
+msgstr "Сервер"
+
+msgid "The server to connect to. Leave blank to find a server automatically on the default port"
+msgstr "Адрес сервера. Оставьте поле пустым для автоматического поиска на стандартном порту."
+
+msgid "Local Port"
+msgstr "Локальный порт"
+
+msgid "The local UDP port to use"
+msgstr "Локальный порт UDP"
+
+msgid "Match Code"
+msgstr "Код матча"
+
+msgid "Choose a unique word or number and share it with your opponent."
+msgstr "Придумайте уникальное слово или число и сообщите его сопернику."
+
+msgid "Connect"
+msgstr "Подключиться"
+
+msgid "Disconnect"
+msgstr "Отключиться"
+
+msgid "Waiting at meeting point..."
+msgstr "Ожидание второго игрока…"
+
+msgid "Preparing game..."
+msgstr "Подготовка игры…"
+
+msgid "Playing %s (%s)"
+msgstr "Идёт игра %s (%s)"
+
+msgid "Manual"
+msgstr "Вручную"
+
+msgid "The peer to connect to. Leave blank to find a player automatically on the default port"
+msgstr "Адрес второго игрока. Оставьте поле пустым для автоматического поиска на стандартном порту."
+
+msgid "Act as Master"
+msgstr "Быть ведущим"
+
+msgid "Only used for Maximum Speed. One of the peer must be master."
+msgstr "Только для Maximum Speed. Один из игроков должен быть ведущим."
+
+msgid "Network Options"
+msgstr "Параметры сети"
+
+msgid "Enable UPnP"
+msgstr "Включить UPnP"
+
+msgid "Automatically configure your network router for netplay"
+msgstr "Автоматически настроить маршрутизатор для сетевой игры"
+
+msgid "Broadcast Digital Outputs"
+msgstr "Передавать сигналы цифровых выходов"
+
+msgid "Broadcast digital outputs and force-feedback state on TCP port 8000. Compatible with the \"-output network\" MAME option. Arcade games only."
+msgstr "Передавать цифровые сигналы и состояние силовой обратной связи через порт TCP 8000. Совместимо с параметром MAME «-output network». Только для аркадных игр."
+
+msgid "Broadband Adapter Emulation"
+msgstr "Эмуляция широкополосного адаптера"
+
+msgid "Emulate the Ethernet Broadband Adapter (BBA) instead of the Modem"
+msgstr "Использовать сетевой адаптер Ethernet (BBA) вместо модема"
+
+msgid "Use DCNet"
+msgstr "Использовать DCNet"
+
+msgid "Use the DCNet cloud service for Dreamcast Internet access."
+msgstr "Подключить Dreamcast к интернету через облачный сервис DCNet."
+
+msgid "ISP User Name"
+msgstr "Логин у провайдера"
+
+msgid "The ISP user name stored in the console Flash RAM. Used by some online games as the player name. Leave blank to keep the current Flash RAM value."
+msgstr "Логин из флеш-памяти консоли. В некоторых сетевых играх он служит именем игрока. Оставьте поле пустым, чтобы сохранить текущее значение."
+
+msgid "DNS server name or IP address"
+msgstr "Имя или IP-адрес DNS-сервера"
+
+msgid "Multiboard Screens"
+msgstr "Экраны многоплатных автоматов"
+
+msgid "1 (Twin, Satellite)"
+msgstr "1 (Twin, ведомый экран)"
+
+msgid "One screen configuration (F355 Twin, Derby Owners Club satellite)"
+msgstr "Один экран (F355 Twin, ведомый экран Derby Owners Club)"
+
+msgid "2+ (Deluxe, Main screen)"
+msgstr "2 и более (Deluxe, главный экран)"
+
+msgid "Two or three screens configuration (Airline Pilot, Derby Owners Club main screen, F355 Deluxe, Sega Strike Fighter)"
+msgstr "Два или три экрана (Airline Pilot, главный экран Derby Owners Club, F355 Deluxe, Sega Strike Fighter)"
+
+msgid "Version: %s"
+msgstr "Версия %s"
+
+msgid "Git Hash: %s"
+msgstr "Коммит Git %s"
+
+msgid "Build Date: %s"
+msgstr "Дата сборки %s"
+
+msgid "Platform"
+msgstr "Платформа"
+
+msgid "CPU: %s"
+msgstr "Процессор %s"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Operating System: %s"
+msgstr "Операционная система %s"
+
+msgid "Windows Universal Platform"
+msgstr "Универсальная платформа Windows"
+
+msgid "JIT Status: %s"
+msgstr "Состояние JIT %s"
+
+msgid "Driver Name: %s"
+msgstr "Драйвер %s"
+
+msgid "Select a custom GPU driver"
+msgstr "Выберите пользовательский драйвер GPU"
+
+msgid "Custom Driver:"
+msgstr "Пользовательский драйвер"
+
+msgid "Use Default Driver"
+msgstr "Использовать системный драйвер"
+
+msgid "Reset Vulkan"
+msgstr "Перезапуск Vulkan"
+
+msgid "Upload Custom Driver"
+msgstr "Установить свой драйвер"
+
+msgid "Do you want to reset Vulkan to use new driver?"
+msgstr "Перезапустить Vulkan, чтобы применить новый драйвер?"
+
+msgid "Save state failed - memory full"
+msgstr "Не удалось сохранить состояние. Память заполнена."
+
+msgid "Cannot open save file"
+msgstr "Не удалось открыть файл сохранения"
+
+msgid "State saved"
+msgstr "Состояние сохранено"
+
+msgid "Error saving state"
+msgstr "Ошибка сохранения состояния"
+
+msgid "Save state not found"
+msgstr "Сохранённое состояние не найдено"
+
+msgid "Failed to load state"
+msgstr "Не удалось загрузить состояние"
+
+msgid "Not enough memory"
+msgstr "Недостаточно свободной памяти"
+
+msgid "I/O error"
+msgstr "Ошибка ввода-вывода"
+
+msgid "Connected to DCNet with modem"
+msgstr "Подключено к DCNet через модем"
+
+msgid "Connected to DCNet with Ethernet"
+msgstr "Подключено к DCNet через Ethernet"
+
+msgid "DCNet disconnected"
+msgstr "Соединение с DCNet закрыто"
+
+msgid "Host not found"
+msgstr "Узел не найден"
+
+msgid "Can't connect to DCNet"
+msgstr "Не удалось подключиться к DCNet"
+
+msgid "Connected to peer"
+msgstr "Соединение со вторым игроком установлено"
+
+msgid "Synchronizing with peer"
+msgstr "Синхронизация со вторым игроком"
+
+msgid "Synchronized with peer"
+msgstr "Синхронизация завершена"
+
+msgid "Running"
+msgstr "Игра запущена"
+
+msgid "Disconnected from peer"
+msgstr "Второй игрок отключился"
+
+msgid "Connection interrupted"
+msgstr "Соединение прервано"
+
+msgid "Connection resumed"
+msgstr "Соединение восстановлено"
+
+msgid "Network connected"
+msgstr "Сеть подключена"
+
+msgid "Game not supported"
+msgstr "Игра не поддерживается"
+
+msgid "Connection to lobby failed:"
+msgstr "Не удалось подключиться к лобби"
+
+msgid "Connection failed"
+msgstr "Ошибка подключения"
+
+msgid "Direct peer to peer"
+msgstr "Прямое соединение"
+
+msgid "Using relay"
+msgstr "Через ретранслятор"
+
+msgid "NAT"
+msgstr "NAT"
+
+msgid "Connection lost"
+msgstr "Соединение потеряно"
+
+msgid "Waiting for players..."
+msgstr "Ожидание игроков…"
+
+msgid "%d player connected. Waiting..."
+msgid_plural "%d players connected. Waiting..."
+msgstr[0] "Подключён %d игрок. Ожидание…"
+msgstr[1] "Подключено %d игрока. Ожидание…"
+msgstr[2] "Подключено %d игроков. Ожидание…"
+
+msgid "Starting game"
+msgstr "Запуск игры"
+
+msgid "No player connected"
+msgstr "Нет подключённых игроков"
+
+msgid "Connecting to server"
+msgstr "Подключение к серверу"
+
+msgid "Connected as slot %d"
+msgstr "Подключение в слоте %d"
+
+msgid "DirectX 9 doesn't support Naomi 2 games. Select a different graphics API"
+msgstr "DirectX 9 не поддерживает игры Naomi 2. Выберите другой графический API."
+
+msgid "Can't open zip file"
+msgstr "Не удалось открыть архив ZIP"
+
+msgid "Invalid zip file"
+msgstr "Некорректный архив ZIP"
+
+msgid "Can't save files"
+msgstr "Не удалось сохранить файлы"
+
+msgid "Can't read zip"
+msgstr "Не удалось прочитать архив ZIP"
+
+msgid "OpenGL shader compilation failed"
+msgstr "Ошибка компиляции шейдера OpenGL"
+
+msgid "OpenGL ES 3.0+ required for Naomi 2"
+msgstr "Для Naomi 2 требуется OpenGL ES 3.0 или новее"
+
+msgid "No BIOS file found in %s"
+msgstr "В папке %s нет файла BIOS"
+
+msgid "This game requires a real BIOS"
+msgstr "Для этой игры требуется оригинальный BIOS"
+
+msgid "Widescreen cheat activated"
+msgstr "Широкоэкранный патч включён"
+
+msgid "Virtual Gamepad"
+msgstr "Экранный геймпад"
+
+msgid "Left Button"
+msgstr "Левая кнопка"
+
+msgid "Right Button"
+msgstr "Правая кнопка"
+
+msgid "Middle Button"
+msgstr "Средняя кнопка"
+
+msgid "Touch Mouse"
+msgstr "Сенсорная мышь"
+
+msgid "Cannot initialize the graphics API"
+msgstr "Не удалось запустить графический API"
+
+msgid "Cannot run without JIT"
+msgstr "Запуск без JIT невозможен"
+
+msgid "DPad Center"
+msgstr "Центр крестовины"
+
+msgid "Select"
+msgstr "Выбор"
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "Hat X"
+msgstr "Крестовина по X"
+
+msgid "Hat Y"
+msgstr "Крестовина по Y"
+
+msgid "Gas"
+msgstr "Газ"
+
+msgid "Brake"
+msgstr "Тормоз"
+
+msgid "Rudder"
+msgstr "Руль направления"
+
+msgid "Wheel"
+msgstr "Руль"
+
+msgid "Throttle"
+msgstr "Тяга"
+
+msgid "Memory initialization failed"
+msgstr "Ошибка инициализации памяти"
+
+msgid "Storage access failed: %s"
+msgstr "Ошибка доступа к хранилищу (%s)"
+
+msgid "MFi Gamepad"
+msgstr "Геймпад MFi"
+
+msgid "Options"
+msgstr "Параметры"
+
+msgid "Home"
+msgstr "Домой"
+
+msgid "Share"
+msgstr "Поделиться"
+
+msgid "Not supported on Switch"
+msgstr "На Switch не поддерживается"
+
+msgid "Button 9"
+msgstr "Кнопка 9"
+
+msgid "Dreameye"
+msgstr "Dreameye"
+
+msgid "UID: %s"
+msgstr "UID %s"
+
+msgid "Incomplete ZIP entry"
+msgstr "Неполная запись в ZIP"
+
+msgid "Bad ZIP entry or CRC"
+msgstr "Ошибка записи ZIP или контрольной суммы"
+
+msgid "Cannot stage GPU driver"
+msgstr "Не удалось подготовить драйвер GPU"
+
+msgid "Cannot replace GPU driver. Previous package kept."
+msgstr "Прежний драйвер сохранён. Не удалось заменить пакет."
+
+msgid "Cannot install GPU driver"
+msgstr "Не удалось установить драйвер GPU"
+
+msgid "Missing app data directory"
+msgstr "Не найдена папка данных приложения"
+
+msgid "Expected root meta.json (max 4 KiB) in a driver ZIP"
+msgstr "Нужен файл meta.json размером до 4 КиБ в корне ZIP с драйвером"
+
+msgid "Missing driver name or libraryName in meta.json"
+msgstr "В meta.json нет имени драйвера или поля libraryName"
+
+msgid "Invalid GPU driver metadata"
+msgstr "Некорректные данные о драйвере GPU"
+
+msgid "Unsupported driver minApi for this Android version"
+msgstr "Требования minApi драйвера несовместимы с этой версией Android"
+
+msgid "Missing or invalid driver library (max 256 MiB)"
+msgstr "Библиотека драйвера отсутствует или некорректна. Максимальный размер 256 МиБ."
+
+msgid "Expected a 64-bit ARM Android shared library"
+msgstr "Нужна библиотека для 64-разрядного Android на ARM"
+
+msgid "Cannot stage driver library"
+msgstr "Не удалось подготовить библиотеку драйвера"
+
+msgid "Cannot write driver library"
+msgstr "Не удалось записать библиотеку драйвера"
+
+msgid "Cannot finish driver library"
+msgstr "Не удалось завершить запись библиотеки драйвера"
+
+msgid "Cannot save driver metadata"
+msgstr "Не удалось сохранить данные драйвера"

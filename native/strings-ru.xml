@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="OK">ОК</string>
+    <string name="storage_error">Ошибка доступа к хранилищу</string>
+    <string name="folder_permissions">Не удалось получить доступ к этой папке.\nВыбери другую папку.</string>
+    <string name="file_manager_not_found">Файловый менеджер не найден</string>
+    <string name="no_file_manager_android10">На устройстве нет подходящего файлового менеджера.\nУстанови файловый менеджер с поддержкой Storage Access Framework.</string>
+    <string name="no_file_manager_android9">На устройстве нет подходящего файлового менеджера.\nУстанови файловый менеджер или отключи выбор файлов через SAF в общих настройках.</string>
+    <string name="select_an_export_folder">Выбери папку для экспорта</string>
+    <string name="exporting_home_folder">Экспорт домашней папки</string>
+    <string name="select_an_import_folder">Выбери папку для импорта</string>
+    <string name="importing_home_folder">Импорт домашней папки</string>
+    <string name="flycast_error">Ошибка Flycast</string>
+    <string name="init_failed_message">Не удалось запустить Flycast. Попробуй ещё раз или переустанови приложение.\n\nОшибка:\u0020</string>
+    <string name="exit">Выход</string>
+    <string name="copying">Копирование</string>
+</resources>

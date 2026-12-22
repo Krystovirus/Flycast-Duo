@@ -33,8 +33,8 @@ final class NetPanel {
         field.setSingleLine(true);field.setText(initial);field.selectAll();
         field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(max)});
         new AlertDialog.Builder(d.host).setTitle(title).setView(field)
-            .setPositiveButton(android.R.string.ok,(q,i)->fn.accept(field.getText().toString().trim()))
-            .setNegativeButton(android.R.string.cancel,null).show();
+            .setPositiveButton(tr("OK","ОК"),(q,i)->fn.accept(field.getText().toString().trim()))
+            .setNegativeButton(tr("Cancel","Отмена"),null).show();
     }
     void redraw(){if(d.tab==5&&!d.shutting)d.draw();}
     void reset(){
@@ -76,7 +76,7 @@ final class NetPanel {
                 String why="NOKEY".equals(reason)?tr("Code not found","Код не найден"):
                     "MAXCN".equals(reason)?tr("Relay full","Сервер заполнен"):reason;
                 if(armed)Duo.arm(null,0,false,0,0);
-                reset();status=why;redraw();d.report(why);
+                reset();status=d.localError(why);redraw();d.report(why);
             });}
             public void ready(String ip,int port){d.ui.post(()->{
                 if(request!=generation)return;
@@ -96,7 +96,7 @@ final class NetPanel {
         message=d.label("",16);message.setTextColor(d.accent);d.fixed(l,message,46);
         if(!d.game.isEmpty()||Duo.matchState()==2){
             d.fixed(l,d.label(tr("GGPO · quick chat","GGPO · быстрый чат"),14),32);
-            String[] lines={"Hello!","Ready","Nice!","GG","Rematch?"};
+            String[] lines=d.ru?new String[]{"Привет!","Готов","Круто!","GG","Ещё?"}:new String[]{"Hello!","Ready","Nice!","GG","Rematch?"};
             LinearLayout row=d.box(true);
             for(int i=0;i<lines.length;i++){final int id=i;d.add(row,d.button(lines[i],()->Duo.quickChat(id)),1);}
             d.fixed(l,row,54);
@@ -109,7 +109,7 @@ final class NetPanel {
         }else{
             d.pair(l,tr("Host · code","Создать комнату"),()->connect(true,true,""),
                 tr("Join · code","Ввести код"),()->input("Dojo Relay · "+tr("Code","Код"),"",6,k->connect(true,false,k)));
-            d.fixed(l,d.button("Dojo Relay   /   "+relay,()->input("Relay · DNS / IPv4:port",relay,220,s->{
+            d.fixed(l,d.button("Dojo Relay   /   "+relay,()->input(tr("Relay · DNS / IPv4:port","Сервер · DNS / IPv4:порт"),relay,220,s->{
                 relay=s.isEmpty()?"match.dojo.ooo:8001":s;redraw();
             })),42);
             d.fixed(l,d.label(tr("LAN / Direct · My IP  ","LAN / Напрямую · Мой IP  ")+local(),14),30);

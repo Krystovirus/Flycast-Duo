@@ -44,7 +44,58 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     final Mini mini;
     final TextView chip;
     final byte[] livePixels=new byte[1536];
-    final boolean ru=Locale.getDefault().getLanguage().matches("ru|uk");
+    boolean ru, guideRu;
+    static final String PANEL_LANGUAGE="panelLanguage", GUIDE_LANGUAGE="guideLanguage";
+    static final String[] MODES={"auto","ru","en"};
+    boolean russian(String key){
+        String mode=prefs.getString(key,"auto");
+        return "ru".equals(mode) || (!"en".equals(mode) && "ru".equals(Locale.getDefault().getLanguage()));
+    }
+    void readLanguages(){
+        ru=russian(PANEL_LANGUAGE);
+        guideRu=russian(GUIDE_LANGUAGE);
+    }
+    void languageRow(LinearLayout list,boolean guide){
+        String key=guide?GUIDE_LANGUAGE:PANEL_LANGUAGE;
+        String active=prefs.getString(key,"auto");
+        String[] names={tr("System","Система"),"Русский","English"};
+        String title=guide?tr("VMU guide language","Язык инструкций VMU"):tr("Second screen language","Язык второго экрана");
+        fixed(list,label(title,13),27);
+        LinearLayout row=box(true);
+        fixed(list,row,46);
+        for(int i=0;i<MODES.length;i++){
+            String mode=MODES[i];
+            TextView choice=button(names[i],()->{
+                prefs.edit().putString(key,mode).apply();
+                readLanguages();
+                draw();
+            });
+            choice.setSelected(active.equals(mode));
+            choice.setContentDescription(title+" · "+names[i]);
+            if(choice.isSelected())highlight(choice);
+            add(row,choice,1);
+        }
+    }
+    String localError(String message){
+        if(!ru||message==null)return message;
+        switch(message){
+        case "Invalid or unsupported VMU filesystem":return "Неподдерживаемая или повреждённая файловая система VMU";
+        case "Cannot open file":return "Не удалось открыть файл";
+        case "Unexpected file size":return "Неверный размер файла";
+        case "No GAME on this VMU. Transfer a mini-game first.":return "На этой VMU нет GAME. Сначала перенеси мини-игру.";
+        case "Card changed in Flycast. Export a copy instead.":return "Карта изменилась в Flycast. Экспортируй копию.";
+        case "Changes outside GAME. Export a copy instead.":return "Есть изменения за пределами GAME. Экспортируй копию.";
+        case "Storage unavailable":return "Хранилище недоступно";
+        case "Flash read failed":return "Ошибка чтения флеш-памяти";
+        case "VMU boot failed · check BIOS":return "Не удалось запустить VMU. Проверь BIOS.";
+        case "VMU BIOS · 64 KiB":return "BIOS VMU · 64 КиБ";
+        case "Relay timeout":return "Сервер не ответил вовремя";
+        case "Relay unreachable":return "Ретранслятор недоступен";
+        case "Port 1–65535":return "Введи порт от 1 до 65535";
+        case "Peer IP":return "Укажи адрес второго игрока";
+        default:return message.startsWith("VMU save · ")? "Сохранение VMU · "+localError(message.substring("VMU save · ".length())):message;
+        }
+    }
     final int surface=0xff111722, tile=0xff202b3b, text=0xfff0f3f9, accent=0xffff8959;
     Presentation screen;
     Dialog local;
@@ -65,6 +116,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     Duo(Activity activity,ViewGroup layout){
         host=activity;top=layout;ctx=host;dm=host.getSystemService(DisplayManager.class);
         prefs=host.getSharedPreferences("flycast-duo",0);
+        readLanguages();
         guideKey=prefs.getString("lastVmuGuide",GuideBook.EMPTY);
         mini=new Mini(new File(host.getFilesDir(),"duo-vmu"),this);
         mini.folder.mkdirs();mini.mute=prefs.getBoolean("mute",false);
@@ -80,6 +132,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     int dp(int d){return Math.round(ctx.getResources().getDisplayMetrics().density*d);}
     void resume(){
         if(resumed||shutting)return;
+        readLanguages();
         resumed=true;mini.paused=false;dm.registerDisplayListener(this,ui);
         refresh();ui.post(tick);
     }
@@ -168,7 +221,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         LinearLayout nav=box(true);
         if(running||busy){
             add(nav,label("VMU    /    "+tr("Standalone","Мини-игра"),15),3);
-            add(nav,button(mini.mute?"♪ OFF":"♪ ON",()->{mini.mute=!mini.mute;prefs.edit().putBoolean("mute",mini.mute).apply();draw();}),1);
+            add(nav,button(mini.mute?tr("♪ OFF","♪ ВЫКЛ"):tr("♪ ON","♪ ВКЛ"),()->{mini.mute=!mini.mute;prefs.edit().putBoolean("mute",mini.mute).apply();draw();}),1);
             add(nav,button(tr("Finish","Завершить"),this::stopMini),1.5f);
         }else{
             String[] names={"VMU",tr("Cards","Карты"),tr("Panel","Панель"),tr("Touch","Сенсор"),tr("Guide","Гид"),tr("Online","Сеть")};
@@ -220,7 +273,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     void showGuide(GuideBook g){
         if(g==null||g.program.isEmpty())return;
         new AlertDialog.Builder(host).setTitle(g.title+" · "+g.program)
-            .setMessage(g.instructions(ru,slots[slot])).setPositiveButton(android.R.string.ok,null).show();
+            .setMessage(g.instructions(guideRu,slots[slot])).setPositiveButton(guideRu?"ОК":"OK",null).show();
     }
     void guideIndex(){
         java.util.ArrayList<GuideBook> guides=new java.util.ArrayList<>();
@@ -233,8 +286,8 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     }
     void guideRow(LinearLayout list){
         GuideBook current=GuideBook.lookup(guideKey);
-        String title=GuideBook.caption(guideKey,ru);
-        if(game.isEmpty()&&!guideKey.equals(GuideBook.EMPTY))title=tr("Last game · ","Последняя игра · ")+title;
+        String title=GuideBook.caption(guideKey,guideRu);
+        if(game.isEmpty()&&!guideKey.equals(GuideBook.EMPTY))title=(guideRu?"Последняя игра · ":"Last game · ")+title;
         if(current==null||current.program.isEmpty())fixed(list,label(title,14),48);
         else fixed(list,button(title+"  ›",()->showGuide(current)),52);
     }
@@ -257,7 +310,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
             add(mid,press("◀",4),1);add(mid,press("▶",8),1);add(left,press("▼",2),1);
             add(right,press("A",16),1);add(right,press("B",32),1);
             LinearLayout bottom=box(true);fixed(root,bottom,37);
-            add(bottom,button("LCD",this::lcdSettings),1);add(bottom,press("MODE",64),1);add(bottom,press("SLEEP",128),1);
+            add(bottom,button("LCD",this::lcdSettings),1);add(bottom,press(tr("MODE","РЕЖИМ"),64),1);add(bottom,press(tr("SLEEP","СОН"),128),1);
         }
     }
     TextView press(String t,int mask){
@@ -311,6 +364,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
             }
             net.tick();
             stats=new String(status(1),UTF_8);
+            if(ru)stats=stats.replace("SLOT ","СЛОТ ");
             if(info!=null)info.setText(statusLine());
             nextInfo=now+600;
         }
@@ -320,7 +374,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         }
         ui.postDelayed(this,lcd!=null&&!running?40:200);
     }};
-    public void report(String text){Toast.makeText(host,text,Toast.LENGTH_LONG).show();}
+    public void report(String text){Toast.makeText(host,localError(text),Toast.LENGTH_LONG).show();}
     public void frame(byte[] pixels){if(running&&lcd!=null)lcd.show(pixels,"");}
     public void state(boolean active){
         running=active;busy=false;expanded=false;tab=active?0:1;draw();
@@ -329,8 +383,8 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     void stopMini(){if(busy||running){busy=true;release();mini.stop();}}
     void confirm(String message,Runnable task){
         new AlertDialog.Builder(host).setTitle("Flycast Duo").setMessage(message)
-          .setNegativeButton(android.R.string.cancel,null)
-          .setPositiveButton(android.R.string.ok,(d,i)->task.run()).show();
+          .setNegativeButton(tr("Cancel","Отмена"),null)
+          .setPositiveButton(tr("OK","ОК"),(d,i)->task.run()).show();
     }
     interface Task {void run() throws IOException;}
     void safely(Task task){
@@ -347,6 +401,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         guideRow(list);
         pair(list,tr("Play GAME","Запустить GAME"),()->start(false),tr("VMU BIOS mode","Запуск с BIOS"),()->start(true));
         pair(list,tr("Copy Flycast ","Из Flycast ")+slots[slot],this::detach,tr("Return progress","Вернуть прогресс"),this::restore);
+        languageRow(list,true);
         fixed(list,button(tr("All VMU guides","Все инструкции VMU"),this::guideIndex),42);
         pair(list,tr("Open BIN / VMU","Открыть BIN / VMU"),()->picker(OPEN),tr("Open GAME VMS","Открыть GAME VMS"),()->picker(VMS));
         pair(list,tr("Export BIN","Экспорт BIN"),()->picker(EXPORT),tr("Export backup","Копия до возврата"),()->picker(BACKUP));
@@ -456,6 +511,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     }
     void panel(){
         ScrollView sc=new ScrollView(ctx);LinearLayout l=box(false);sc.addView(l);add(root,sc,1);
+        languageRow(l,false);
         pair(l,tr("Pause / resume","Пауза / Продолжить"),()->action(1),tr("Flycast menu","Меню Flycast"),()->action(0));
         pair(l,tr("Save state","Сохранить"),()->confirm(tr("Save in current slot?","Сохранить в текущий слот?"),()->action(2)),
              tr("Load state","Загрузить"),()->confirm(tr("Load current slot?","Загрузить текущий слот?"),()->action(3)));
@@ -493,8 +549,8 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         String key=k("notes");EditText edit=new EditText(host);edit.setMinLines(4);
         edit.setText(prefs.getString(key,""));
         new AlertDialog.Builder(host).setTitle(tr("Game notes","Заметки к игре")).setView(edit)
-            .setPositiveButton(android.R.string.ok,(d,i)->{prefs.edit().putString(key,edit.getText().toString()).apply();draw();})
-            .setNegativeButton(android.R.string.cancel,null).show();
+            .setPositiveButton(tr("OK","ОК"),(d,i)->{prefs.edit().putString(key,edit.getText().toString()).apply();draw();})
+            .setNegativeButton(tr("Cancel","Отмена"),null).show();
     }
     void guide(){
         LinearLayout row=box(true);fixed(root,row,40);

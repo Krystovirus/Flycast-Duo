@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 set -euo pipefail
 bt="$ANDROID_HOME/build-tools/36.0.0"
-jar="$ANDROID_HOME/platforms/android-35/android.jar"
+jar="$ANDROID_HOME/platforms/android-36/android.jar"
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$PATH"
 # This disposable smoke-test runner needs no preinstalled NDKs.
 for d in "$ANDROID_HOME"/ndk/*; do
@@ -10,11 +10,12 @@ for d in "$ANDROID_HOME"/ndk/*; do
   sdkmanager --uninstall "ndk;${d##*/}" >/dev/null || true
 done
 df -h "$HOME"
-sdkmanager 'platforms;android-35' 'build-tools;36.0.0' 'emulator' >install.log || { tail -c 900 install.log; exit 1; }
-for api in 35 37.0; do
-  sys="system-images;android-$api;google_apis_playstore;x86_64"
+sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'emulator' >install.log || { tail -c 900 install.log; exit 1; }
+for image in 36:google_apis_playstore 36:google_apis 36.1:google_apis_playstore 36.1:google_apis; do
+  api=${image%%:*}; provider=${image#*:}
+  sys="system-images;android-$api;$provider;x86_64"
   sdkmanager "$sys" >install.log || { tail -c 450 install.log; continue; }
-  props="$ANDROID_HOME/system-images/android-$api/google_apis_playstore/x86_64/build.prop"
+  props="$ANDROID_HOME/system-images/android-$api/$provider/x86_64/build.prop"
   [[ -f "$props" ]] || continue
   grep -E 'ro.system.product.cpu.abilist=|native.bridge=' "$props" || true
   if grep -Eq '^ro.(system.)?product.cpu.abilist(64)?=.*arm64-v8a' "$props"; then break; fi
@@ -22,7 +23,7 @@ for api in 35 37.0; do
 done
 grep -Eq '^ro.(system.)?product.cpu.abilist(64)?=.*arm64-v8a' "$props"
 mkdir test-classes dex
-javac --release 8 -cp "$jar" -d test-classes tests/Probe.java
+javac -encoding UTF-8 --release 8 -cp "$jar" -d test-classes tests/Probe.java
 "$bt/d8" --min-api 26 --lib "$jar" --output dex $(find test-classes -name '*.class')
 "$bt/aapt2" link -I "$jar" -o tests/qa.apk --manifest tests/AndroidManifest.xml
 zip -j tests/qa.apk dex/classes.dex
@@ -56,6 +57,7 @@ for n in {1..100}; do
   sleep 2
 done
 adb shell getprop ro.build.version.release
+test "$(adb shell getprop ro.build.version.sdk | tr -d '\r')" = 36
 adb shell getprop ro.dalvik.vm.native.bridge
 adb shell getprop ro.product.cpu.abilist
 adb shell input keyevent 82

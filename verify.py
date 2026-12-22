@@ -8,7 +8,10 @@ with zipfile.ZipFile(sys.argv[1]) as apk:
         for call in calls:
             sym=f"Java_com_flycast_emulator_Duo_{call}".encode()
             if sym+b'\0' not in elf: raise SystemExit("Missing "+str(sym))
+    lib=apk.read("lib/arm64-v8a/libflycast.so")
+    for term in ('msgid "UI Language"', 'Язык интерфейса', 'Устройства Dreamcast'):
+        if term.encode() not in lib: raise SystemExit("Russian resource missing: "+term)
     dex=b"".join(apk.read(n) for n in apk.namelist() if re.fullmatch(r"classes\d*\.dex",n))
-    for k in (b"com/flycast/emulator/Duo;",b"android/app/Presentation;",b"duovmu",b"com/flycast/emulator/Card;"):
+    for k in (b"panelLanguage",b"guideLanguage",b"com/flycast/emulator/Duo;",b"android/app/Presentation;",b"duovmu",b"com/flycast/emulator/Card;"):
         if k not in dex: raise SystemExit("Missing "+str(k))
     print("PASS: ARM64 Flycast and libEVMU, VMU JNI, Android display and card logic")

@@ -50,6 +50,7 @@ jobs:
         run: |
           bash fetch.sh fly
           python3 integrate.py
+          python3 tests/languages.py
       - name: Install Android tools
         if: hashFiles('java/Duo.java') != '' && !inputs.check_only
         run: |
