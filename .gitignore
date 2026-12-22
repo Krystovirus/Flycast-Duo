@@ -10,3 +10,13 @@ native/evmu/
 *.keystore
 *.pem
 __pycache__/
+incoming/
+archive/
+Release/
+classes/
+stubs/
+*.der
+*.bin
+build-info.txt
+submodules.txt
+.ccache/
