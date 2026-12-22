@@ -19,9 +19,18 @@ for apk in Flycast-Duo-unsigned.apk harness.apk; do
 done
 test -c /dev/kvm
 sudo setfacl -m "u:$(id -un):rw" /dev/kvm || sudo chown "$(id -u)" /dev/kvm
-echo no | avdmanager create avd -n test -k "$sys" --force >/dev/null
+export ANDROID_USER_HOME="$HOME/.android"
+export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+mkdir -p "$ANDROID_AVD_HOME"
+echo no | avdmanager create avd -n test -k "$sys" --device pixel_4 --force --path "$ANDROID_AVD_HOME/test.avd"
+test -s "$ANDROID_AVD_HOME/test.avd/config.ini"
+if [[ ! -s "$ANDROID_AVD_HOME/test.ini" ]]; then
+  printf 'avd.ini.encoding=UTF-8\npath=%s/test.avd\ntarget=android-33\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/test.ini"
+fi
+emulator -list-avds | grep -Fx test
 adb start-server
-emulator -avd test -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader_indirect -camera-front none -camera-back none -no-metrics >boot.log 2>&1 &
+emulator -avd test -no-window -no-snapshot -no-boot-anim -no-audio -gpu swiftshader -camera-front none -camera-back none -no-metrics >boot.log 2>&1 &
 pid=$!
 trap 'tail -n 10 boot.log; adb emu kill || true' EXIT
 for n in {1..100}; do
