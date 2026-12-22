@@ -2,9 +2,21 @@
 
 [Android ARM64 · Releases](https://github.com/Krystovirus/Flycast-Duo/releases) · [Android build](https://github.com/Krystovirus/Flycast-Duo/actions/workflows/android.yml) · [Русская инструкция](#русская-инструкция)
 
-Unofficial dual-screen integration of [Flycast](https://github.com/flyinghead/flycast) and [libEVMU](https://github.com/gyrovorbis/libevmu). Dreamcast stays on the main display. The second display can show a live VMU LCD or run VMU software on an emulated LC8670 after the Dreamcast game closes. Built for Android 8 or later on ARM64. Experimental on Retroid Pocket Duo.
+Unofficial dual-screen integration of [Flycast](https://github.com/flyinghead/flycast) and [libEVMU](https://github.com/gyrovorbis/libevmu). Dreamcast stays on the main display. The second display can show a live VMU LCD or run VMU software on an emulated LC8670 after the Dreamcast game closes. Built for Android 8 or later on ARM64. Primary device for development and testing is the Retroid Pocket Duo running Android 16 (API 36). See [Verification](#verification) for the hardware and emulator tests actually run.
 
 Install the signed APK from **Releases**. The app ID is `io.github.krystovirus.flycastduo`. Official Flycast and its private data stay separate. Use a separate data folder for Duo. Keep an external backup of important cards. Games and proprietary firmware are not included.
+
+## Language
+
+All three settings start in system mode and are saved independently.
+
+| What changes | Where to choose |
+| --- | --- |
+| Flycast menus | **Settings → General → UI Language** |
+| Lower display controls | **Panel → Second screen language** |
+| Built-in VMU instructions | **Cards → VMU guide language** |
+
+Choose **System**, **Русский** or **English** for the lower display and guides. System mode uses Russian for any Russian locale and English otherwise. Flycast menus keep their other supported languages. The Dreamcast BIOS language is a separate setting. Android dialogs follow the system. The language controls do not translate imported PDFs or images.
 
 ## Try it without a game
 
@@ -54,6 +66,18 @@ A working copy is saved separately. Only the original idle slot can receive chan
 5. Чтобы вернуть прогресс, перенеси мини-игру на VMU средствами игры Dreamcast в Duo. Сохранись и выйди в список игр без закрытия приложения. Выбери **Карты → Из Flycast A1 → Запустить GAME**. После игры нажми **Завершить → Вернуть прогресс** и подтверди действие. Загрузи игру обычным способом, без старого быстрого сохранения.
 6. Если карта изменилась, занята или мини-игра записала данные за пределами GAME, используй **Экспорт BIN**. Для сохранения предыдущей версии вне приложения нажми **Копия до возврата**. Перед экспериментами сохрани независимую копию ценной карты.
 
+### Выбор языка
+
+По умолчанию все три настройки следуют языку системы. Для второго экрана и подсказок любой русский язык системы включает русский текст. Для остальных языков на нижнем экране используется английский. Каждый выбор сохраняется отдельно.
+
+| Что меняется | Где выбрать |
+| --- | --- |
+| Меню Flycast | **Настройки → Общие → Язык интерфейса** |
+| Кнопки и вкладки нижнего экрана | **Панель → Язык второго экрана** |
+| Встроенные инструкции к мини-играм | **Карты → Язык инструкций VMU** |
+
+Можно оставить кнопки на английском и читать подсказки на русском. Для автоматического выбора нажми **Система** на нижнем экране или **Как в системе** в меню Flycast. Язык Dreamcast в настройках BIOS выбирается отдельно. Диалоги Android следуют языку системы. Файлы PDF и картинки, открытые во вкладке «Гид», остаются в оригинале.
+
 ### Подсказки на нижнем экране
 
 Во вкладке **Карты** нажми название игры. После выхода в библиотеку последняя подсказка остаётся на месте. Для переименованных образов есть **Все инструкции VMU**. Если для игры нет данных, это указано отдельно. Удерживай изображение LCD для выбора масштаба и ориентации. Поворот картинки от Dreamcast и автономной VMU настраивается раздельно.
@@ -73,9 +97,11 @@ A working copy is saved separately. Only the original idle slot can receive chan
 
 ## Verification
 
-[Android build #3](https://github.com/Krystovirus/Flycast-Duo/actions/runs/51053542315) · [GGPO, driver and VMU tests](https://github.com/Krystovirus/Flycast-Duo/actions/runs/51053584111)
+[Android build #4](https://github.com/Krystovirus/Flycast-Duo/actions/runs/51119541381) · [Android 16 display test](https://github.com/Krystovirus/Flycast-Duo/actions/runs/51121326284) · [Earlier GGPO, driver and VMU tests](https://github.com/Krystovirus/Flycast-Duo/actions/runs/51053584111)
 
-The [Android 15 test](https://github.com/Krystovirus/Flycast-Duo/actions/runs/51055132047) ran the ARM64 build using Android's native bridge on an x86-64 emulator with a temporary test signature. It opened a 960 × 640 virtual display, launched the bundled VMU program, checked pixel changes on A press and release, disconnected the display, stopped and restarted the program on the primary display. It also checked the rendered docked orientation, unrotated standalone pixels, the network session controls and the transition between two simulated game identities in Cards. This test exercises the actual UI and native VMU core. It does not cover the physical digitizer, sound quality, retail Dreamcast games or an external BIOS.
+The ARM64 APK from build 4 passed on an Android 16 (API 36) x86-64 emulator with the Android native bridge and a temporary test signature. The test created a 1280 × 960 virtual second display, simulated a Russian locale, checked the automatic language and both combinations of English and Russian for the controls and guide, then restored system defaults. It also checked the VMU picture orientation, game-specific hints, network staging controls, the LC8670 button test, fallback after disconnect and restarting on the main display.
+
+The build checks 724 Russian messages against the 705 entries in the upstream template, checks format arguments and 14 Android strings, then verifies that the APK includes the translation. A physical Retroid Pocket Duo, retail games, touch accuracy and GPU driver performance still need on-device verification.
 
 To repeat on a new build, open **Actions → Android VMU screen test → Run workflow** on main. Enter the numeric run ID from the successful Android build while its artifacts are available. The test job checks the checksum before installing the APK on a disposable Android emulator. It never uses the release key.
 
@@ -87,6 +113,7 @@ This repository contains the overlay and build scripts. The release asset ending
 bash fetch.sh evmu
 bash fetch.sh fly
 python3 integrate.py
+python3 tests/languages.py
 bash build.sh
 python3 verify.py out/Flycast-Duo-unsigned.apk
 ```
