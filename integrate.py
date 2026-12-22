@@ -85,4 +85,6 @@ if(ANDROID)
     add_subdirectory(../native duo-core)
 endif()
 """)
+import graphics
+graphics.apply(root,change)
 print("Flycast Duo",version,"ARM64 integration anchors OK")

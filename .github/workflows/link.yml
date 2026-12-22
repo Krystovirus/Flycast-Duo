@@ -24,12 +24,15 @@ jobs:
           set -euo pipefail
           bash fetch.sh fly
           gg=upstream/core/deps/ggpo
+          g++ -std=c++17 -Iupstream/core/deps/json tests/driver_test.cpp -o /tmp/duo-driver-test
+          /tmp/duo-driver-test
           mkdir -p probe-build/log
           printf '#pragma once\nnamespace LogTypes { enum { LDEBUG=5 }; }\n#define MAX_LOGLEVEL 0\n#define DEBUG_LOG(...) ((void)0)\n#define ERROR_LOG(...) ((void)0)\n' > probe-build/log/Log.h
           g++ -pthread -O1 -std=c++17 -Iprobe-build -I"$gg/include" -I"$gg/lib/ggpo" \
             tests/ggpo_peer.cpp "$gg"/lib/ggpo/{*.cpp,backends/*.cpp,network/*.cpp} -o probe-build/peer
       - name: Validate VMU pixels, GGPO input, chat and room protocol on loopback only
         run: |
-          javac -encoding UTF-8 -d probe-build java/Card.java java/Room.java java/LcdLayout.java tests/CardCheck.java tests/LinkCheck.java
+          javac -encoding UTF-8 -d probe-build java/Card.java java/Room.java java/LcdLayout.java tests/CardCheck.java tests/LinkCheck.java java/GuideBook.java tests/GuideCheck.java
+          java -cp probe-build com.flycast.emulator.GuideCheck
           java -cp probe-build com.flycast.emulator.CardCheck
           timeout 45 java -cp probe-build com.flycast.emulator.LinkCheck ./probe-build/peer

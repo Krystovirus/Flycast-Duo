@@ -52,7 +52,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     Context ctx;
     Matrix lcd;
     TextView info;
-    String game="", stats="";
+    String game="", stats="", guideKey;
     int tab,slot,held,touch,hat,page;
     long nextInfo;
     boolean resumed,running,busy,expanded,shutting,hidden;
@@ -65,6 +65,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     Duo(Activity activity,ViewGroup layout){
         host=activity;top=layout;ctx=host;dm=host.getSystemService(DisplayManager.class);
         prefs=host.getSharedPreferences("flycast-duo",0);
+        guideKey=prefs.getString("lastVmuGuide",GuideBook.EMPTY);
         mini=new Mini(new File(host.getFilesDir(),"duo-vmu"),this);
         mini.folder.mkdirs();mini.mute=prefs.getBoolean("mute",false);
         slot=prefs.getInt("slot",0);
@@ -208,10 +209,34 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
                 draw();
             }).show();
     }
-    void chao(){
-        String m=tr("Dreamcast · Sonic Adventure 1\n\n1. Station Square → hotel → left elevator → Chao Garden. Wait for an egg to hatch.\n\n2. Pick up a Chao with Y. Carry it to the giant VMU. Jump onto the red button and put the Chao down with Y.\n\n3. Select a VMU with 128 free blocks and no other GAME. Press A and wait for the transfer. Exit to the Flycast game list.\n\n4. Copy the same slot, then Play GAME. After playing choose Finish → Return progress. In the garden jump on the red button empty-handed to retrieve the Chao. Never load an earlier save state.",
-          "Dreamcast · Sonic Adventure 1\n\n1. В Station Square зайди в отель. Левый лифт ведёт в Chao Garden. Дождись, пока из яйца вылупится Чао.\n\n2. Подними Чао кнопкой Y. Неси к огромной VMU. Запрыгни на красную кнопку и поставь Чао кнопкой Y.\n\n3. Выбери карту со 128 свободными блоками без другой мини-игры. Нажми A, дождись записи и выйди в список игр Flycast.\n\n4. Из Flycast → тот же слот → Запустить GAME. После игры нажми Завершить → Вернуть прогресс. Для возврата Чао в сад запрыгни на красную кнопку с пустыми руками. Не загружай старое быстрое сохранение.");
-        new AlertDialog.Builder(host).setTitle("Chao Adventure").setMessage(m).setPositiveButton(android.R.string.ok,null).show();
+    void rememberGuide(String id,String hint){
+        if(id.isEmpty())return;
+        String next=GuideBook.identify(id,hint);
+        if(!next.equals(guideKey)){
+            guideKey=next;
+            prefs.edit().putString("lastVmuGuide",next).apply();
+        }
+    }
+    void showGuide(GuideBook g){
+        if(g==null||g.program.isEmpty())return;
+        new AlertDialog.Builder(host).setTitle(g.title+" · "+g.program)
+            .setMessage(g.instructions(ru,slots[slot])).setPositiveButton(android.R.string.ok,null).show();
+    }
+    void guideIndex(){
+        java.util.ArrayList<GuideBook> guides=new java.util.ArrayList<>();
+        for(GuideBook g:GuideBook.all)if(!g.program.isEmpty())guides.add(g);
+        java.util.Collections.sort(guides,(a,b)->a.title.compareToIgnoreCase(b.title));
+        String[] names=new String[guides.size()];
+        for(int i=0;i<names.length;i++)names[i]=guides.get(i).title+" · "+guides.get(i).program;
+        new AlertDialog.Builder(host).setTitle(tr("VMU guides","Инструкции VMU"))
+            .setItems(names,(dialog,i)->showGuide(guides.get(i))).show();
+    }
+    void guideRow(LinearLayout list){
+        GuideBook current=GuideBook.lookup(guideKey);
+        String title=GuideBook.caption(guideKey,ru);
+        if(game.isEmpty()&&!guideKey.equals(GuideBook.EMPTY))title=tr("Last game · ","Последняя игра · ")+title;
+        if(current==null||current.program.isEmpty())fixed(list,label(title,14),48);
+        else fixed(list,button(title+"  ›",()->showGuide(current)),52);
     }
     void display(){
         LinearLayout row=box(true);add(root,row,1);
@@ -277,6 +302,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
             String key=new String(status(0),UTF_8);
             if(!game.equals(key)){
                 if((running||busy)&&!key.isEmpty())stopMini();
+                rememberGuide(key,new String(status(2),UTF_8));
                 game=key;slot=prefs.getInt(k("slot"),prefs.getInt("slot",0));
                 if(net.pending&&!key.isEmpty())net.reset();
                 tab=prefs.getInt(k("tab"),0);expanded=false;page=0;
@@ -318,9 +344,10 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         String source=prefs.getString("origin","");
         fixed(list,label(source.isEmpty()?tr("Use your own BIN, VMU or GAME VMS","Открой свой BIN, VMU или GAME VMS"):
               tr("Working copy of ","Рабочая копия ")+source,12),24);
+        guideRow(list);
         pair(list,tr("Play GAME","Запустить GAME"),()->start(false),tr("VMU BIOS mode","Запуск с BIOS"),()->start(true));
         pair(list,tr("Copy Flycast ","Из Flycast ")+slots[slot],this::detach,tr("Return progress","Вернуть прогресс"),this::restore);
-        fixed(list,button(tr("How to transfer Chao Adventure","Как перенести Chao Adventure"),this::chao),44);
+        fixed(list,button(tr("All VMU guides","Все инструкции VMU"),this::guideIndex),42);
         pair(list,tr("Open BIN / VMU","Открыть BIN / VMU"),()->picker(OPEN),tr("Open GAME VMS","Открыть GAME VMS"),()->picker(VMS));
         pair(list,tr("Export BIN","Экспорт BIN"),()->picker(EXPORT),tr("Export backup","Копия до возврата"),()->picker(BACKUP));
         pair(list,tr("Import VMU BIOS","Выбрать BIOS VMU"),()->picker(BIOS),tr("Button test","Тест кнопок"),()->safely(()->use(Card.diagnostic(),"TEST",false)));
@@ -363,7 +390,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
             if(linked)Mini.save(mini.file("original.bin"),data);
             prefs.edit().putString("origin",source).putInt("link",linked?Arrays.asList(slots).indexOf(source):-1).commit();
             tab=1;draw();
-            if(c.blocks==0)report(tr("DATA only. See How to transfer Chao Adventure.","Только сохранения. Нажми «Как перенести Chao Adventure»."));
+            if(c.blocks==0)report(tr("This card only has saves. Check the VMU guide or another slot.","На карте только сохранения. Проверь подсказку для игры или другой слот."));
         });
         if(mini.file("work.bin").exists())
             confirm(tr("Replace the working copy? Export it first to keep its progress. The original card stays intact.",

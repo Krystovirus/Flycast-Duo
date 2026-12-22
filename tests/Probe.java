@@ -115,7 +115,18 @@ public final class Probe extends Instrumentation {
                 && (boolean)arm.invoke(null,null,0,false,0,0) && (int)state.invoke(null)==0;
         });
         click("Cards");
-        expect("Chao guide",()->find((View)field(duo,"root"),"How to transfer Chao Adventure")!=null);
+        expect("neutral guide",()->find((View)field(duo,"root"),"Launch a game for VMU tips")!=null);
+        expect("game-specific tips and last game",()->{
+            java.lang.reflect.Method change=duo.getClass().getDeclaredMethod("rememberGuide",String.class,String.class);
+            java.lang.reflect.Method draw=duo.getClass().getDeclaredMethod("draw");
+            change.setAccessible(true);draw.setAccessible(true);
+            change.invoke(duo,"MK-51000","");change.invoke(duo,"","");draw.invoke(duo);
+            String sa="Last game · Sonic Adventure  ·  Chao Adventure  ›";
+            if(find((View)field(duo,"root"),sa)==null)return false;
+            change.invoke(duo,"MK-51060","");draw.invoke(duo);
+            View root=(View)field(duo,"root");
+            return find(root,sa)==null && find(root,"Last game · Sonic Shuffle  ·  No VMU mini-games")!=null;
+        });
         click("Button test");
         SystemClock.sleep(1300);
         click("Play GAME");

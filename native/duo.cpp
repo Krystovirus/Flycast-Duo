@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "duo.h"
 #include "ui/gui.h"
+#include "reios/reios.h"
 #include "cfg/option.h"
 #include "achievements/achievements.h"
 #include <jni.h>
@@ -27,7 +28,7 @@ struct Slot {
 };
 static std::mutex guard;
 static std::array<Slot,8> slots;
-static std::string gameId,stats;
+static std::string gameId,stats,guideHint;
 static constexpr int size=131072;
 
 void Lease::mount(int bus,int port) {
@@ -51,6 +52,15 @@ void display(int i,const unsigned char* p) {
 }
 void title(const std::string& id) {
     Lock lock(guard);
+    guideHint.clear();
+    if(!id.empty()){
+        if(!settings.platform.isConsole()) guideHint="@arcade";
+        else {
+            if(!settings.content.gameId.empty())
+                guideHint.assign(ip_meta.software_name,strnlen(ip_meta.software_name,sizeof(ip_meta.software_name)));
+            guideHint+="\n"+settings.content.title+"\n"+settings.content.fileName;
+        }
+    }
     if(gameId==id) return;
     gameId=id;stats.clear();
     for(auto& s:slots) s.valid=false;
@@ -109,7 +119,7 @@ static jbyteArray bytes(JNIEnv* e,const void* p,size_t len) {
 }
 extern "C" JNIEXPORT jbyteArray JNICALL DUO(status)(JNIEnv* e,jclass,jint field) {
     Lock lock(guard);
-    auto &s=field==0?gameId:stats;
+    auto &s=field==0?gameId:field==2?guideHint:stats;
     return bytes(e,s.data(),s.size());
 }
 extern "C" JNIEXPORT jbyteArray JNICALL DUO(card)(JNIEnv* e,jclass,jint i) {

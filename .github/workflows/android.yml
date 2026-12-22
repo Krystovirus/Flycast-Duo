@@ -39,7 +39,10 @@ jobs:
           timeout 20 probe-build/probe
       - name: Check card persistence
         if: hashFiles('java/Card.java') != ''
-        run: javac -d probe-build java/Card.java tests/CardCheck.java && java -cp probe-build com.flycast.emulator.CardCheck
+        run: |
+          javac -encoding UTF-8 -d probe-build java/Card.java java/GuideBook.java tests/CardCheck.java tests/GuideCheck.java
+          java -cp probe-build com.flycast.emulator.CardCheck
+          java -cp probe-build com.flycast.emulator.GuideCheck
       - name: Apply integration and check upstream anchors
         if: hashFiles('integrate.py') != ''
         env:
