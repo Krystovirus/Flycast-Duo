@@ -22,6 +22,24 @@ Install the signed APK from **Releases**. The app ID is `io.github.krystovirus.f
 | Panel | Pause, save or load states, cycle slots, fast forward, take screenshots, open the Flycast menu for disc changes, view battery details and RetroAchievements when available. Online and hardcore restrictions still apply. |
 | Touch | Maps touch to Flycast mouse coordinates for a configured mouse or light gun. The pad does not mirror video. |
 | Guide | Opens your PDF or image, zooms while pressed and stores notes and page per game. Keep the selected file accessible. |
+| Online | Stage a two-player GGPO match by direct IPv4 or an experimental room code. Shows latency during play and provides quick messages. |
+
+Long press the LCD for integer pixels, fit or stretch and independent orientation settings for the controller and standalone VMU. Under **Panel** you can show the second screen only while playing.
+
+**Cards** reads the disc ID and title, falling back to the filename. The last entry remains available in the library. **All VMU guides** opens the offline index. Entries distinguish game-specific steps, separate downloads and utilities, games without a standalone program and titles missing from the index. The index is curated, not exhaustive. A DATA file alone is never taken as evidence that the game has no VMU program.
+
+### Video and Vulkan drivers
+
+On a compatible Adreno device select **Settings → Video → Vulkan → Install Turnip from ZIP**. Choose a trusted Android ARM64 driver ZIP or .adpkg.zip and accept the Vulkan reset. The menu shows the loaded package separately from the installed package. To revert select **Use Default Driver** and reset Vulkan. This changes only Flycast Duo. The driver runs native code in the app. Package checks do not establish trust, device compatibility or a speed increase.
+
+The installer expects a root meta.json with name and libraryName, an optional numeric minApi, and the named self-contained arm64 .so in the root. Other files are ignored. One package is stored at a time. If a replacement fails validation the previous package is retained.
+
+### Two-player matches
+
+1. Both players need the same Duo version, game revision, region, BIOS and stick setting. Set these before launching a game. Choose **Online** on the lower display while in the library. Match cards are temporary. Use normal offline play for permanent saves and VMU transfers.
+2. On a LAN select **P1 · IP** and **P2 · IP** respectively. Each player enters the other player's IPv4 address. The default UDP port is 19713.
+3. For an experimental relay room use **Host · code** and **Join · code** with the same relay and the six-character key. The relay sees both addresses. Only share the key with your partner. Once ready, both players launch the same game.
+4. End the match from the main screen. This uses Flycast GGPO and an independent implementation of the [Dojo relay](https://github.com/blueminder/flycast-dojo) room protocol. The automated test uses two real GGPO peers and a loopback relay fixture. Public server interoperability, cross-client play and physical Android-to-Android play are unverified. Fightcade, public lobby matchmaking and replay recording are outside this build.
 
 To bring progress back, use a Dreamcast game that transfers a **GAME** file to its VMU. Save inside the game and close it back to the library in this same Duo session. Select the original slot, then **Cards → Copy Flycast A1 → Play GAME → Finish → Return progress**. Restart the Dreamcast game normally, without restoring an old state. Follow the game's own instructions for retrieving the mini-game data.
 
@@ -36,9 +54,28 @@ A working copy is saved separately. Only the original idle slot can receive chan
 5. Чтобы вернуть прогресс, перенеси мини-игру на VMU средствами игры Dreamcast в Duo. Сохранись и выйди в список игр без закрытия приложения. Выбери **Карты → Из Flycast A1 → Запустить GAME**. После игры нажми **Завершить → Вернуть прогресс** и подтверди действие. Загрузи игру обычным способом, без старого быстрого сохранения.
 6. Если карта изменилась, занята или мини-игра записала данные за пределами GAME, используй **Экспорт BIN**. Для сохранения предыдущей версии вне приложения нажми **Копия до возврата**. Перед экспериментами сохрани независимую копию ценной карты.
 
+### Подсказки на нижнем экране
+
+Во вкладке **Карты** нажми название игры. После выхода в библиотеку последняя подсказка остаётся на месте. Для переименованных образов есть **Все инструкции VMU**. Если для игры нет данных, это указано отдельно. Удерживай изображение LCD для выбора масштаба и ориентации. Поворот картинки от Dreamcast и автономной VMU настраивается раздельно.
+
+**Sonic Adventure на Dreamcast**
+
+1. В Station Square зайди в отель и выбери левый лифт в холле. В Chao Garden подожди, пока вылупится Чао.
+2. Подними Чао кнопкой **Y** и поднеси к большой машине в форме VMU. Запрыгни на красную кнопку, остановись и поставь Чао кнопкой **Y**.
+3. Выбери **A1** и нажми **A**. Нужно 128 свободных блоков и карта без другой мини-игры. Дождись записи и вернись в список игр Flycast, оставив приложение открытым.
+4. На нижнем экране выбери **VMU → A1**, затем **Карты → Из Flycast A1 → Запустить GAME**. Если использовал другой слот, выбери его. После игры нажми **Завершить → Вернуть прогресс**. Запусти Sonic Adventure без загрузки старого состояния и запрыгни на красную кнопку с пустыми руками.
+
+[Руководство Sonic Adventure, с. 9](https://www.digitpress.com/library/manuals/dreamcast/sonic_adventure.pdf#page=9) · [Chao Island](https://chao-island.com/wiki/Chao_Adventure)
+
+**Сеть** открывается до запуска игры. В одной сети выберите разные роли **P1 · IP** и **P2 · IP**, каждый вводит IPv4 второго игрока. Для экспериментальной игры через ретранслятор выберите **Создать комнату** и **Ввести код**. После соединения оба запускают одинаковую версию игры. Нужны одинаковые Duo, BIOS, регион и настройка стика. Карты матча временные. Передача на постоянную VMU доступна в обычной игре.
+
+**Настройки → Видео → Vulkan → Установить Turnip из ZIP**. Выбери доверенный архив с Android-драйвером для Adreno и подтверди перезапуск Vulkan. Строка «Пакет» показывает установленный архив, «Загружен» показывает загруженный драйвер. Для возврата выбери системный драйвер и снова перезапусти Vulkan. ZIP должен содержать в корне meta.json и указанную там самостоятельную библиотеку ARM64. Проверка формата не гарантирует безопасность драйвера или прирост FPS.
+
 ## Verification
 
-The [Android 15 test](https://github.com/Krystovirus/Flycast-Duo/actions/runs/50987234762) ran the ARM64 build using Android's native bridge on an x86-64 emulator with a temporary test signature. It opened a 960 × 640 virtual display, launched the bundled VMU program, checked pixel changes on A press and release, disconnected the display, stopped and restarted the program on the primary display. This test exercises the actual UI and native VMU core. It does not cover the physical digitizer, sound quality, retail Dreamcast games or an external BIOS.
+[Android build #3](https://github.com/Krystovirus/Flycast-Duo/actions/runs/51053542315) · [GGPO, driver and VMU tests](https://github.com/Krystovirus/Flycast-Duo/actions/runs/51053584111)
+
+The [Android 15 test](https://github.com/Krystovirus/Flycast-Duo/actions/runs/51055132047) ran the ARM64 build using Android's native bridge on an x86-64 emulator with a temporary test signature. It opened a 960 × 640 virtual display, launched the bundled VMU program, checked pixel changes on A press and release, disconnected the display, stopped and restarted the program on the primary display. It also checked the rendered docked orientation, unrotated standalone pixels, the network session controls and the transition between two simulated game identities in Cards. This test exercises the actual UI and native VMU core. It does not cover the physical digitizer, sound quality, retail Dreamcast games or an external BIOS.
 
 To repeat on a new build, open **Actions → Android VMU screen test → Run workflow** on main. Enter the numeric run ID from the successful Android build while its artifacts are available. The test job checks the checksum before installing the APK on a disposable Android emulator. It never uses the release key.
 
@@ -66,5 +103,7 @@ Release certificate SHA-256
 ```
 
 ## Credits and licensing
+
+Display options were inspired by [ItsRetroPup’s dual-screen build](https://github.com/ItsRetroPup/flycast/releases/tag/v2.7-dualscreen.1). Network controls use the GGPO support in Flycast and reference the [Flycast Dojo](https://github.com/blueminder/flycast-dojo) relay protocol. Custom drivers use the existing Flycast integration of [libadrenotools](https://github.com/bylaws/libadrenotools).
 
 Flycast and its contributors provide Dreamcast emulation. [libEVMU](https://github.com/gyrovorbis/libevmu) and libGimbal provide standalone VMU emulation. The Duo integration is GPL-2.0-or-later. See [LICENSE](LICENSE), [LICENSE.libevmu](LICENSE.libevmu) and the original notices in the full source archive. This project is independent of the upstream teams and hardware vendors.
