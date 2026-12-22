@@ -25,7 +25,7 @@ jobs:
           bash fetch.sh fly
           gg=upstream/core/deps/ggpo
           mkdir -p probe-build/log
-          printf '#pragma once\n#define DEBUG_LOG(...) ((void)0)\n#define ERROR_LOG(...) ((void)0)\n' > probe-build/log/Log.h
+          printf '#pragma once\nnamespace LogTypes { enum { LDEBUG=5 }; }\n#define MAX_LOGLEVEL 0\n#define DEBUG_LOG(...) ((void)0)\n#define ERROR_LOG(...) ((void)0)\n' > probe-build/log/Log.h
           g++ -pthread -O1 -std=c++17 -Iprobe-build -I"$gg/include" -I"$gg/lib/ggpo" \
             tests/ggpo_peer.cpp "$gg"/lib/ggpo/{*.cpp,backends/*.cpp,network/*.cpp} -o probe-build/peer
       - name: Validate VMU pixels, GGPO input, chat and room protocol on loopback only
