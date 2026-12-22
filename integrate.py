@@ -44,10 +44,27 @@ change(src/'NativeGLActivity.java',[
     private ViewGroup mLayout;""")
 ])
 for path in Path('java').glob('*.java'): shutil.copy(path,src)
+change(root/'core/emulator.cpp',[
+ ('void Emulator::loadGame(const char *path, LoadProgress *progress)', '#include "duo.h"\nvoid Emulator::loadGame(const char *path, LoadProgress *progress)'),
+ ('\t\tconfig::Settings::instance().load(false);\n\t\tdc_reset(true);', '\t\tconfig::Settings::instance().load(false);\n\t\tduo::beginLaunch(path && *path);\n\t\tduo::applyNetwork();\n\t\tdc_reset(true);'),
+ ('\tconfig::Settings::instance().load(true);','\tconfig::Settings::instance().load(true);\n\tduo::applyNetwork();'),
+ ('\t\tsettings.content.reset();\n\t\tsettings.platform.system = DC_PLATFORM_DREAMCAST;', '\t\tduo::endLaunch();\n\t\tsettings.content.reset();\n\t\tsettings.platform.system = DC_PLATFORM_DREAMCAST;')
+])
+change(root/'core/network/ggpo.cpp',[
+ ('void displayStats()\n{',"""int duoPing()
+{
+    std::unique_lock<std::recursive_mutex> lock(ggpoMutex,std::try_to_lock);
+    if (!lock.owns_lock() || !ggpoSession || !synchronized) return -1;
+    GGPONetworkStats info{};
+    return ggpo_get_network_stats(ggpoSession, remotePlayer, &info)==GGPO_OK ? info.network.ping : -1;
+}
+void displayStats()
+{""")
+])
 change(root/"core/hw/maple/maple_devs.cpp",[
  ('#include "maple_devs.h"','#include "maple_devs.h"\n#include "duo.h"'),
  ('struct maple_sega_vmu: maple_base\n{','struct maple_sega_vmu: maple_base\n{\n    duo::Lease duoLease;'),
- ('// Load existing vmu file if found','duoLease.mount(bus_id,bus_port);\n        // Load existing vmu file if found'),
+ ('// Load existing vmu file if found','duoLease.mount(bus_id,bus_port);\n        if (duo::temporaryCards()) { initializeVmu(); return; }\n        // Load existing vmu file if found'),
  ('std::string wpath = hostfs::getVmuPath(logical_port, true);','std::string wpath = hostfs::getVmuPath(logical_port, true);\n        duoLease.path(wpath);')
 ])
 change(root/"core/rend/osd.cpp",[

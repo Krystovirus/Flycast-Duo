@@ -20,6 +20,11 @@ import java.util.Locale;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
+    static native boolean arm(String ip,int port,boolean host,int delay,int axes);
+    static native int matchState();
+    static native int ping();
+    static native void quickChat(int line);
+    final NetPanel net=new NetPanel(this);
     static native boolean live(int i,byte[] pixels);
     static native byte[] status(int field);
     static native void action(int op);
@@ -85,7 +90,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         resumed=false;release();ui.removeCallbacks(tick);dm.unregisterDisplayListener(this);
         mini.pause();closePanel();
     }
-    void destroy(){shutting=true;pause();mini.done=true;mini.stop();}
+    void destroy(){shutting=true;if(net.armed)arm(null,0,false,0,0);net.reset();pause();mini.done=true;mini.stop();}
     void closePanel(){
         if(screen!=null){Presentation old=screen;screen=null;old.dismiss();}
         if(local!=null){Dialog old=local;local=null;old.dismiss();}
@@ -98,7 +103,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         if(!resumed||host.isFinishing())return;
         int primary=host.getWindowManager().getDefaultDisplay().getDisplayId();
         Display chosen=null;
-        if(prefs.getBoolean("dual",true)){
+        if(prefs.getBoolean("dual",true)&&(!prefs.getBoolean("gameOnly",false)||!game.isEmpty()||running||busy)){
             for(Display d:dm.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION))
                 if(d.isValid() && d.getDisplayId()!=primary && d.getState()==Display.STATE_ON){chosen=d;break;}
         }
@@ -156,7 +161,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         if(root==null)return;
         release();root.removeAllViews();lcd=null;info=null;image=null;
         if(tab==0 && expanded){
-            lcd=new Matrix(ctx);lcd.palette=prefs.getInt("palette",0);
+            setupLcd();
             lcd.setOnClickListener(v->{expanded=false;draw();});add(root,lcd,1);return;
         }
         LinearLayout nav=box(true);
@@ -165,7 +170,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
             add(nav,button(mini.mute?"♪ OFF":"♪ ON",()->{mini.mute=!mini.mute;prefs.edit().putBoolean("mute",mini.mute).apply();draw();}),1);
             add(nav,button(tr("Finish","Завершить"),this::stopMini),1.5f);
         }else{
-            String[] names={"VMU",tr("Cards","Карты"),tr("Panel","Панель"),tr("Touch","Сенсор"),tr("Guide","Гид")};
+            String[] names={"VMU",tr("Cards","Карты"),tr("Panel","Панель"),tr("Touch","Сенсор"),tr("Guide","Гид"),tr("Online","Сеть")};
             for(int i=0;i<names.length;i++){
                 final int j=i;
                 TextView v=button(names[i],()->{tab=j;expanded=false;page=0;prefs.edit().putInt(k("tab"),j).apply();draw();});
@@ -178,18 +183,46 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         else if(tab==1)cards();
         else if(tab==2)panel();
         else if(tab==3)pad();
+        else if(tab==5)net.draw();
         else guide();
         if(!running&&!busy){info=label(statusLine(),11);info.setTextColor(0xff9caec2);fixed(root,info,20);}
     }
+    String displayKey(){return running||busy?"mini":"live";}
+    void setupLcd(){
+        lcd=new Matrix(ctx);lcd.palette=prefs.getInt("palette",0);
+        lcd.scale=prefs.getInt("scale",0);
+        lcd.flip=prefs.getInt(displayKey()+"Flip",LcdLayout.defaultFlip(running||busy));
+        lcd.setOnLongClickListener(v->{lcdSettings();return true;});
+    }
+    void lcdSettings(){
+        String key=displayKey()+"Flip";
+        int flip=lcd.flip;
+        String[] choices={tr("Integer pixels","Целые пиксели"),tr("Fit","По размеру"),tr("Stretch","Растянуть"),
+            tr("Normal","Без поворота"),tr("Mirror horizontally","Отразить по горизонтали"),
+            tr("Mirror vertically","Отразить по вертикали"),"180°"};
+        choices[lcd.scale]="✓  "+choices[lcd.scale];choices[3+flip]="✓  "+choices[3+flip];
+        new AlertDialog.Builder(host).setTitle(running?"VMU · GAME":"VMU · Dreamcast")
+            .setItems(choices,(dialog,i)->{
+                if(i<3)prefs.edit().putInt("scale",i).apply();
+                else prefs.edit().putInt(key,i-3).apply();
+                draw();
+            }).show();
+    }
+    void chao(){
+        String m=tr("Dreamcast · Sonic Adventure 1\n\n1. Station Square → hotel → left elevator → Chao Garden. Wait for an egg to hatch.\n\n2. Pick up a Chao with Y. Carry it to the giant VMU. Jump onto the red button and put the Chao down with Y.\n\n3. Select a VMU with 128 free blocks and no other GAME. Press A and wait for the transfer. Exit to the Flycast game list.\n\n4. Copy the same slot, then Play GAME. After playing choose Finish → Return progress. In the garden jump on the red button empty-handed to retrieve the Chao. Never load an earlier save state.",
+          "Dreamcast · Sonic Adventure 1\n\n1. В Station Square зайди в отель. Левый лифт ведёт в Chao Garden. Дождись, пока из яйца вылупится Чао.\n\n2. Подними Чао кнопкой Y. Неси к огромной VMU. Запрыгни на красную кнопку и поставь Чао кнопкой Y.\n\n3. Выбери карту со 128 свободными блоками без другой мини-игры. Нажми A, дождись записи и выйди в список игр Flycast.\n\n4. Из Flycast → тот же слот → Запустить GAME. После игры нажми Завершить → Вернуть прогресс. Для возврата Чао в сад запрыгни на красную кнопку с пустыми руками. Не загружай старое быстрое сохранение.");
+        new AlertDialog.Builder(host).setTitle("Chao Adventure").setMessage(m).setPositiveButton(android.R.string.ok,null).show();
+    }
     void display(){
         LinearLayout row=box(true);add(root,row,1);
-        lcd=new Matrix(ctx);lcd.palette=prefs.getInt("palette",0);
+        setupLcd();
         lcd.setOnClickListener(v->{if(!busy){expanded=true;tab=0;draw();}});
         if(!running&&!busy){
             add(row,lcd,3);
             LinearLayout side=box(false);add(row,side,1);
             add(side,button("VMU   "+slots[slot]+"   ›",()->{slot=(slot+1)%8;prefs.edit().putInt("slot",slot).putInt(k("slot"),slot).apply();draw();}),1);
             add(side,button(tr("LCD color","Цвет LCD"),()->{prefs.edit().putInt("palette",(lcd.palette+1)%4).apply();draw();}),1);
+            add(side,button(tr("LCD layout","Вид LCD"),this::lcdSettings),1);
             add(side,button(tr("Mini-games","Мини-игры"),()->{tab=1;draw();}),1);
             add(side,button(tr("Settings","Настройки"),()->action(0)),1);
         }else{
@@ -199,7 +232,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
             add(mid,press("◀",4),1);add(mid,press("▶",8),1);add(left,press("▼",2),1);
             add(right,press("A",16),1);add(right,press("B",32),1);
             LinearLayout bottom=box(true);fixed(root,bottom,37);
-            add(bottom,press("MODE",64),1);add(bottom,press("SLEEP",128),1);
+            add(bottom,button("LCD",this::lcdSettings),1);add(bottom,press("MODE",64),1);add(bottom,press("SLEEP",128),1);
         }
     }
     TextView press(String t,int mask){
@@ -245,8 +278,12 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
             if(!game.equals(key)){
                 if((running||busy)&&!key.isEmpty())stopMini();
                 game=key;slot=prefs.getInt(k("slot"),prefs.getInt("slot",0));
-                tab=prefs.getInt(k("tab"),0);expanded=false;page=0;draw();
+                if(net.pending&&!key.isEmpty())net.reset();
+                tab=prefs.getInt(k("tab"),0);expanded=false;page=0;
+                if(prefs.getBoolean("gameOnly",false))refresh();
+                draw();
             }
+            net.tick();
             stats=new String(status(1),UTF_8);
             if(info!=null)info.setText(statusLine());
             nextInfo=now+600;
@@ -283,6 +320,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
               tr("Working copy of ","Рабочая копия ")+source,12),24);
         pair(list,tr("Play GAME","Запустить GAME"),()->start(false),tr("VMU BIOS mode","Запуск с BIOS"),()->start(true));
         pair(list,tr("Copy Flycast ","Из Flycast ")+slots[slot],this::detach,tr("Return progress","Вернуть прогресс"),this::restore);
+        fixed(list,button(tr("How to transfer Chao Adventure","Как перенести Chao Adventure"),this::chao),44);
         pair(list,tr("Open BIN / VMU","Открыть BIN / VMU"),()->picker(OPEN),tr("Open GAME VMS","Открыть GAME VMS"),()->picker(VMS));
         pair(list,tr("Export BIN","Экспорт BIN"),()->picker(EXPORT),tr("Export backup","Копия до возврата"),()->picker(BACKUP));
         pair(list,tr("Import VMU BIOS","Выбрать BIOS VMU"),()->picker(BIOS),tr("Button test","Тест кнопок"),()->safely(()->use(Card.diagnostic(),"TEST",false)));
@@ -301,6 +339,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
     }
     void start(boolean firmware){
         if(!idle()||running||busy)return;
+        if(net.armed||net.pending){report(tr("Cancel Online first","Сначала отмени сеанс во вкладке Сеть"));return;}
         busy=true;expanded=false;draw();mini.launch(firmware);
     }
     void detach(){
@@ -324,7 +363,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
             if(linked)Mini.save(mini.file("original.bin"),data);
             prefs.edit().putString("origin",source).putInt("link",linked?Arrays.asList(slots).indexOf(source):-1).commit();
             tab=1;draw();
-            if(c.blocks==0)report(tr("DATA only. No mini-game on this card.","На карте только сохранения. Мини-игра не найдена."));
+            if(c.blocks==0)report(tr("DATA only. See How to transfer Chao Adventure.","Только сохранения. Нажми «Как перенести Chao Adventure»."));
         });
         if(mini.file("work.bin").exists())
             confirm(tr("Replace the working copy? Export it first to keep its progress. The original card stays intact.",
@@ -401,6 +440,9 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
         },tr("Reset this profile","Сбросить профиль"),()->{
             prefs.edit().remove(k("tab")).remove(k("slot")).apply();slot=0;tab=0;draw();
         });
+        fixed(l,button((prefs.getBoolean("gameOnly",false)?"✓  ":"")+tr("Second display only during play","Второй экран только во время игры"),()->{
+            prefs.edit().putBoolean("gameOnly",!prefs.getBoolean("gameOnly",false)).apply();refresh();draw();
+        }),44);
         BatteryManager bm=host.getSystemService(BatteryManager.class);
         Intent st=host.registerReceiver(null,new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         int temp=st!=null?st.getIntExtra(BatteryManager.EXTRA_TEMPERATURE,0):0;
@@ -456,7 +498,7 @@ final class Duo implements DisplayManager.DisplayListener, Mini.Listener {
             }else{
                 BitmapFactory.Options opts=new BitmapFactory.Options();opts.inJustDecodeBounds=true;
                 try(InputStream in=cr.openInputStream(document)){BitmapFactory.decodeStream(in,null,opts);}
-                opts.inJustDecodeBounds=false;
+                opts.inJustDecodeBounds=false;opts.inSampleSize=1;
                 while(Math.max(opts.outWidth,opts.outHeight)/opts.inSampleSize>2200)opts.inSampleSize*=2;
                 try(InputStream in=cr.openInputStream(document)){image=BitmapFactory.decodeStream(in,null,opts);}
                 if(image==null)throw new IOException();

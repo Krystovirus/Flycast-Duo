@@ -8,6 +8,10 @@ struct Lease {
     void path(const std::string& value);
     ~Lease();
 };
+void beginLaunch(bool content);
+void endLaunch();
+void applyNetwork();
+bool temporaryCards();
 void display(int index,const unsigned char* pixels);
 void title(const std::string& id);
 void sample(unsigned frames,bool playing);

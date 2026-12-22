@@ -4,6 +4,9 @@
 #include "cfg/option.h"
 #include "achievements/achievements.h"
 #include <jni.h>
+#include <arpa/inet.h>
+#include "network/ggpo.h"
+namespace ggpo { int duoPing(); }
 #include <array>
 #include <mutex>
 #include <chrono>
@@ -140,10 +143,82 @@ extern "C" JNIEXPORT jboolean JNICALL DUO(commit)(JNIEnv* e,jclass,jint i,jbyteA
     if(ok && readCard(path,disk.data()) && disk==saved && rename(tmp.c_str(),path.c_str())==0) return true;
     unlink(tmp.c_str());return false;
 }
+
+// The Java lobby can arm only the NEXT launch. Apply after both global and
+// per-title settings loads without saving these choices to emu.cfg.
+struct Match {
+    int state=0, delay=0, axes=0;
+    bool p1=false, loading=false;
+    std::string endpoint;
+};
+static Match match;
+extern "C" JNIEXPORT jboolean JNICALL DUO(arm)(JNIEnv* e,jclass,jstring address,jint port,jboolean host,jint delay,jint axes) {
+    Lock lock(guard);
+    if(match.loading || !idle()) return false;
+    if(!address){match=Match{};return true;}
+    if(port<1||port>65535||delay<0||delay>20||axes<0||axes>2) return false;
+    const char* ip=e->GetStringUTFChars(address,nullptr);
+    if(!ip) return false;
+    struct in_addr parsed{};
+    bool good=inet_pton(AF_INET,ip,&parsed)==1;
+    if(good) {
+        match.endpoint=std::string(ip)+":"+std::to_string(port);
+        match.delay=delay; match.axes=axes; match.p1=host; match.state=1;
+    }
+    e->ReleaseStringUTFChars(address,ip);
+    return good;
+}
+void beginLaunch(bool content) {
+    Lock lock(guard);
+    match.loading=true;
+    if(content && match.state==1) match.state=2;
+    else match.state=0;
+}
+void endLaunch() {
+    Lock lock(guard);
+    match=Match{};
+}
+bool temporaryCards(){
+    Lock lock(guard);
+    return match.state==2;
+}
+void applyNetwork() {
+    Lock lock(guard);
+    if(match.state!=2) return;
+    config::GGPOEnable.override(true);
+    config::NetworkEnable.override(false);
+    config::BattleCableEnable.override(false);
+    config::EnableUPnP.override(false);
+    config::ActAsServer.override(match.p1);
+    config::NetworkServer.override(match.endpoint);
+    config::GGPODelay.override(match.delay);
+    config::GGPOAnalogAxes.override(match.axes);
+    config::GGPOChat.override(true);
+    if(settings.platform.isConsole()){
+        for(int p=0;p<4;p++){
+            config::MapleMainDevices[p].override(p<2 ? MDT_SegaController : MDT_None);
+            config::MapleExpansionDevices[p][0].override(p<2 ? MDT_SegaVMU : MDT_None);
+            config::MapleExpansionDevices[p][1].override(MDT_None);
+        }
+    }
+}
+extern "C" JNIEXPORT jint JNICALL DUO(matchState)(JNIEnv*,jclass) {
+    Lock lock(guard);return match.state;
+}
+extern "C" JNIEXPORT jint JNICALL DUO(ping)(JNIEnv*,jclass) {
+    return ggpo::duoPing();
+}
+extern "C" JNIEXPORT void JNICALL DUO(quickChat)(JNIEnv*,jclass,jint line) {
+    gui_runOnUiThread([line](){
+        const char* messages[]={"Hello!","Ready","Nice!","GG","Rematch?"};
+        if(line>=0 && line<5 && settings.network.online && ggpo::active())
+            ggpo::sendChatMessage(config::ActAsServer ? 0 : 1,messages[line]);
+    });
+}
 extern "C" JNIEXPORT void JNICALL DUO(action)(JNIEnv*,jclass,jint op) {
     gui_runOnUiThread([op](){
         if(op==0){gui_open_settings();return;}
-        if(settings.network.online) return;
+        if(settings.network.online || temporaryCards()) return;
         if(op==1){gui_togglePause();return;}
         if(op==7 && achievements::isActive()) {
             if(gui_state==GuiState::Closed) gui_open_settings();

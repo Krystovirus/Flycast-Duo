@@ -2,7 +2,7 @@
 import sys, zipfile, re
 with zipfile.ZipFile(sys.argv[1]) as apk:
     if apk.testzip(): raise SystemExit("Corrupt APK")
-    for name, calls in (("flycast",["live","card","commit","action","status"]),("duovmu",["boot","step","dump","end"])):
+    for name, calls in (("flycast",["live","card","commit","action","status","arm","matchState","ping","quickChat"]),("duovmu",["boot","step","dump","end"])):
         elf=apk.read(f"lib/arm64-v8a/lib{name}.so")
         if elf[:5]!=b"\x7fELF\2" or elf[18:20]!=b"\xb7\0": raise SystemExit("Wrong ABI")
         for call in calls:
