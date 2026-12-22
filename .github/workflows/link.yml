@@ -1,0 +1,35 @@
+name: Two player GGPO and VMU regression tests
+on:
+  push:
+    branches: ['test/duo-netplay', 'main']
+    paths:
+      - 'java/**'
+      - 'native/**'
+      - 'tests/**'
+      - '.github/workflows/link.yml'
+      - 'flycast.txt'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  netplay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile the pinned Flycast GGPO library and two-client harness
+        run: |
+          set -euo pipefail
+          bash fetch.sh fly
+          gg=upstream/core/deps/ggpo
+          mkdir -p probe-build/log
+          printf '#pragma once\n#define DEBUG_LOG(...) ((void)0)\n#define ERROR_LOG(...) ((void)0)\n' > probe-build/log/Log.h
+          g++ -pthread -O1 -std=c++17 -Iprobe-build -I"$gg/include" -I"$gg/lib/ggpo" \
+            tests/ggpo_peer.cpp "$gg"/lib/ggpo/{*.cpp,backends/*.cpp,network/*.cpp} -o probe-build/peer
+      - name: Validate VMU pixels, GGPO input, chat and room protocol on loopback only
+        run: |
+          javac -encoding UTF-8 -d probe-build java/Card.java java/Room.java java/LcdLayout.java tests/CardCheck.java tests/LinkCheck.java
+          java -cp probe-build com.flycast.emulator.CardCheck
+          timeout 45 java -cp probe-build com.flycast.emulator.LinkCheck ./probe-build/peer

@@ -85,7 +85,37 @@ public final class Probe extends Instrumentation {
             return screen!=null && screen.isShowing() && screen.getDisplay().getDisplayId()==display.getDisplay().getDisplayId()
                 && ((View)field(duo,"lcd")).getWidth()>0;
         });
+        // Render an asymmetric docked frame through the APK's actual Android View.
+        expect("docked VMU orientation",()->{
+            View lcd=(View)field(duo,"lcd");
+            if((int)field(lcd,"flip")!=3)return false;
+            byte[] pattern=new byte[1536];pattern[1535]=1;
+            java.lang.reflect.Method show=lcd.getClass().getDeclaredMethod("show",byte[].class,String.class);
+            show.setAccessible(true);show.invoke(lcd,pattern,"");
+            int w=lcd.getWidth(),h=lcd.getHeight();
+            int s=(int)Math.min(w/50f,h/34f);
+            if(s<3)return false;
+            android.graphics.Bitmap b=android.graphics.Bitmap.createBitmap(w,h,android.graphics.Bitmap.Config.ARGB_8888);
+            lcd.draw(new android.graphics.Canvas(b));
+            int x=(w-48*s)/2+s/2,y=(h-32*s)/2+s/2;
+            boolean ok=b.getPixel(x,y)==0xff253631 && b.getPixel(x+47*s,y+31*s)!=0xff253631;
+            b.recycle();return ok;
+        });
+        click("Online");
+        expect("GGPO idle and safe staging",()->{
+            Class<?> type=duo.getClass();
+            java.lang.reflect.Method arm=type.getDeclaredMethod("arm",String.class,int.class,boolean.class,int.class,int.class);
+            java.lang.reflect.Method state=type.getDeclaredMethod("matchState");
+            java.lang.reflect.Method ping=type.getDeclaredMethod("ping");
+            arm.setAccessible(true);state.setAccessible(true);ping.setAccessible(true);
+            return (int)ping.invoke(null)==-1 && (int)state.invoke(null)==0
+                && !(boolean)arm.invoke(null,"bad",19713,true,2,2)
+                && (boolean)arm.invoke(null,"127.0.0.1",19714,true,2,2)
+                && (int)state.invoke(null)==1
+                && (boolean)arm.invoke(null,null,0,false,0,0) && (int)state.invoke(null)==0;
+        });
         click("Cards");
+        expect("Chao guide",()->find((View)field(duo,"root"),"How to transfer Chao Adventure")!=null);
         click("Button test");
         SystemClock.sleep(1300);
         click("Play GAME");
@@ -96,6 +126,7 @@ public final class Probe extends Instrumentation {
             for(byte b:p)if(b!=0)return true;
             return false;
         });
+        expect("standalone LCD unchanged",()->(int)field(field(duo,"lcd"),"flip")==0);
         byte[] base=ui(this::lcd);
         ui(()->a.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,KeyEvent.KEYCODE_BUTTON_A)));
         expect("A press",()->lcd()!=null && !Arrays.equals(base,lcd()));
