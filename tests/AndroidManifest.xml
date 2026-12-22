@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.krystovirus.flycastduo.qa">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <application android:hasCode="true"/>
+    <instrumentation android:name=".Probe" android:targetPackage="io.github.krystovirus.flycastduo"/>
+</manifest>

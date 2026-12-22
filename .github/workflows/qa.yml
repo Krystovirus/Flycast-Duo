@@ -1,0 +1,44 @@
+name: Android VMU screen test
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        type: string
+        description: Run ID of Flycast Duo Android
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  display:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch and verify the CI artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.build_run }}
+        run: |
+          set -euo pipefail
+          [[ $RUN =~ ^[0-9]+$ ]]
+          info=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN")
+          jq -e '.conclusion=="success" and .path==".github/workflows/android.yml" and .head_repository.full_name==env.GITHUB_REPOSITORY' <<<"$info" >/dev/null
+          jq -r .head_sha <<<"$info"
+          artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts" --jq '.artifacts[]|select(.expired==false and .name=="Flycast-Duo-arm64")')
+          id=$(jq -er .id <<<"$artifact")
+          digest=$(jq -er .digest <<<"$artifact")
+          [[ $id =~ ^[0-9]+$ && $digest =~ ^sha256:[0-9a-f]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > arm.zip
+          echo "${digest#sha256:}  arm.zip" | sha256sum -c
+          unzip -q arm.zip Flycast-Duo-unsigned.apk SHA256SUMS
+          sha256sum -c SHA256SUMS
+          python3 verify.py Flycast-Duo-unsigned.apk
+      - name: Run APK on Android with a virtual second display
+        run: bash tests/avd.sh

@@ -18,7 +18,7 @@ Install the signed APK from **Releases**. The app ID is `io.github.krystovirus.f
 | Tab | What it does |
 | --- | --- |
 | VMU | Shows pixels sent by the game to an attached VMU, 48 × 32. Select A1 through D2, one at a time, and cycle four palettes. A blank or waiting screen is normal when the game sends no LCD data. |
-| Cards | Imports 128 KiB cards and standalone GAME VMS files. Plays compatible software with built-in BIOS emulation. Optional boot with a supported 64 KiB VMU BIOS dump. |
+| Cards | Imports 128 KiB cards and standalone GAME VMS files. Plays compatible software with built-in BIOS emulation. Optional boot with a supported 64 KiB VMU BIOS dump (US 1.05 or JP 1.04). |
 | Panel | Pause, save or load states, cycle slots, fast forward, take screenshots, open the Flycast menu for disc changes, view battery details and RetroAchievements when available. Online and hardcore restrictions still apply. |
 | Touch | Maps touch to Flycast mouse coordinates for a configured mouse or light gun. The pad does not mirror video. |
 | Guide | Opens your PDF or image, zooms while pressed and stores notes and page per game. Keep the selected file accessible. |
@@ -35,6 +35,12 @@ A working copy is saved separately. Only the original idle slot can receive chan
 4. Для своей мини-игры можно открыть образ **BIN / VMU** размером 128 КиБ или файл **GAME VMS**. Обычное сохранение DATA запустить нельзя. Для стандартного запуска GAME отдельный BIOS не нужен. Режим **Запуск с BIOS** рассчитан на совместимый дамп прошивки VMU размером 64 КиБ.
 5. Чтобы вернуть прогресс, перенеси мини-игру на VMU средствами игры Dreamcast в Duo. Сохранись и выйди в список игр без закрытия приложения. Выбери **Карты → Из Flycast A1 → Запустить GAME**. После игры нажми **Завершить → Вернуть прогресс** и подтверди действие. Загрузи игру обычным способом, без старого быстрого сохранения.
 6. Если карта изменилась, занята или мини-игра записала данные за пределами GAME, используй **Экспорт BIN**. Для сохранения предыдущей версии вне приложения нажми **Копия до возврата**. Перед экспериментами сохрани независимую копию ценной карты.
+
+## Verification
+
+The [Android 15 test](https://github.com/Krystovirus/Flycast-Duo/actions/runs/50987234762) ran the ARM64 build using Android's native bridge on an x86-64 emulator with a temporary test signature. It opened a 960 × 640 virtual display, launched the bundled VMU program, checked pixel changes on A press and release, disconnected the display, stopped and restarted the program on the primary display. This test exercises the actual UI and native VMU core. It does not cover the physical digitizer, sound quality, retail Dreamcast games or an external BIOS.
+
+To repeat on a new build, open **Actions → Android VMU screen test → Run workflow** on main. Enter the numeric run ID from the successful Android build while its artifacts are available. The test job checks the checksum before installing the APK on a disposable Android emulator. It never uses the release key.
 
 ## Build and update
 

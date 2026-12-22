@@ -27,7 +27,37 @@ public final class CardCheck {
         byte[] duplicate=src.clone();
         System.arraycopy(src,Card.DIR,duplicate,Card.DIR+32,32);
         reject(()->new Card(duplicate));
-        for (String file:args) new Card(Card.read(new FileInputStream(file),Card.SIZE));
+        // One 2-block GAME plus a separate fragmented user save.
+        byte[] mixed=src.clone();
+        int file=Card.DIR+32;
+        mixed[file]=0x33;
+        Card.put(mixed,file+2,199);
+        Card.put(mixed,file+24,2);
+        Card.put(mixed,Card.FAT+2*199,17);
+        Card.put(mixed,Card.FAT+2*17,Card.END);
+        Arrays.fill(mixed,17*512,18*512,(byte)0x5a);
+        Card full=new Card(mixed);
+        byte[] after=mixed.clone(); after[511]=42;
+        byte[] merged=full.merge(after,mixed.clone());
+        if (merged[511]!=42||merged[17*512]!=0x5a||mixed[511]!=0) throw new AssertionError();
+        byte[] conflict=mixed.clone();conflict[199*512]=11;
+        reject(()-> full.merge(after,conflict));
+        reject(()-> full.merge(after,null));
+        for(int i:new int[]{17*512,199*512,Card.DIR+4,Card.FAT,Card.ROOT+80}){
+            byte[] unsafe=after.clone();unsafe[i]^=1;
+            reject(()-> full.merge(unsafe,mixed));
+        }
+        byte[] overlap=mixed.clone();Card.put(overlap,file+2,0);
+        reject(()-> new Card(overlap));
+        byte[] systemBlock=mixed.clone();Card.put(systemBlock,file+2,241);
+        reject(()-> new Card(systemBlock));
+        byte[] brokenDirectory=mixed.clone();Card.put(brokenDirectory,Card.FAT+2*253,253);
+        reject(()-> new Card(brokenDirectory));
+        reject(()-> Card.fromGame(new byte[639],"short"));
+        reject(()-> Card.fromGame(new byte[65537],"big"));
+        if(new Card(Card.fromGame(new byte[65536],"FULL")).blocks!=128) throw new AssertionError();
+        System.out.println("PASS: fragmented saves, offline cards, unrelated metadata, overlaps and VMS limits");
+        for (String path:args) new Card(Card.read(new FileInputStream(path),Card.SIZE));
         System.out.println("PASS: VMU filesystem, isolated game writes, conflicts, cycles, duplicate games, size limits");
     }
 }
