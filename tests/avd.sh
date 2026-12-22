@@ -10,8 +10,16 @@ for d in "$ANDROID_HOME"/ndk/*; do
   sdkmanager --uninstall "ndk;${d##*/}" >/dev/null || true
 done
 df -h "$HOME"
-sys='system-images;android-33;google_apis;x86_64'
-sdkmanager 'platforms;android-35' 'build-tools;36.0.0' 'emulator' "$sys" >install.log || { tail -c 900 install.log; exit 1; }
+sdkmanager 'platforms;android-35' 'build-tools;36.0.0' 'emulator' >install.log || { tail -c 900 install.log; exit 1; }
+for api in 30 35 37.0; do
+  sys="system-images;android-$api;google_apis_playstore;x86_64"
+  sdkmanager "$sys" >install.log || { tail -c 450 install.log; continue; }
+  props="$ANDROID_HOME/system-images/android-$api/google_apis_playstore/x86_64/build.prop"
+  grep -E 'ro.system.product.cpu.abilist=|native.bridge=' "$props" || true
+  if grep -Eq '^ro.(system.)?product.cpu.abilist(64)?=.*arm64-v8a' "$props"; then break; fi
+  sdkmanager --uninstall "$sys" >/dev/null
+done
+grep -Eq '^ro.(system.)?product.cpu.abilist(64)?=.*arm64-v8a' "$props"
 mkdir test-classes dex
 javac --release 8 -cp "$jar" -d test-classes tests/Probe.java
 "$bt/d8" --min-api 26 --lib "$jar" --output dex $(find test-classes -name '*.class')
@@ -32,7 +40,7 @@ mkdir -p "$ANDROID_AVD_HOME"
 echo no | avdmanager create avd -n test -k "$sys" --device pixel_4 --force --path "$ANDROID_AVD_HOME/test.avd"
 test -s "$ANDROID_AVD_HOME/test.avd/config.ini"
 if [[ ! -s "$ANDROID_AVD_HOME/test.ini" ]]; then
-  printf 'avd.ini.encoding=UTF-8\npath=%s/test.avd\ntarget=android-33\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/test.ini"
+  printf 'avd.ini.encoding=UTF-8\npath=%s/test.avd\ntarget=android-%s\n' "$ANDROID_AVD_HOME" "$api" > "$ANDROID_AVD_HOME/test.ini"
 fi
 sed -i '/^disk.dataPartition.size/d' "$ANDROID_AVD_HOME/test.avd/config.ini"
 echo 'disk.dataPartition.size=2048M' >>"$ANDROID_AVD_HOME/test.avd/config.ini"
@@ -46,9 +54,11 @@ for n in {1..100}; do
   if [[ $(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r") == 1 ]]; then break; fi
   sleep 2
 done
+adb shell getprop ro.build.version.release
+adb shell getprop ro.dalvik.vm.native.bridge
 adb shell getprop ro.product.cpu.abilist
 adb shell input keyevent 82
-adb install --abi arm64-v8a Flycast-Duo-unsigned.apk
+adb install -g --abi arm64-v8a Flycast-Duo-unsigned.apk
 adb install harness.apk
 adb logcat -c
 timeout 110 adb shell am instrument -w io.github.krystovirus.flycastduo.qa/.Probe | tee result.log || true
